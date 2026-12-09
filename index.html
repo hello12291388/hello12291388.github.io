@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>미니게임</title>
+<title>Mini Games</title>
 <style>
 body{margin:0;padding:4px;background:#000;color:#fff;font:14px sans-serif}
 h1{font-size:18px;margin:4px 0;color:#7f7}
@@ -17,47 +17,47 @@ input{font-size:16px;width:80px}
 </style>
 </head>
 <body>
-<h1>미니게임</h1>
+<h1>Mini Games</h1>
 
 <noscript>
-<p>(이 브라우저는 스크립트가 안 돼서 모험 게임만 할 수 있어요)</p>
-<div class="s" id="s0"><b>보물섬 모험</b><br>배가 낯선 섬에 닿았다. 어디로 갈까?<br>
-<a class="b" href="#s1">1. 정글로 들어간다</a><a class="b" href="#s2">2. 해변을 따라 걷는다</a></div>
-<div class="s" id="s1">정글 속에서 갈림길이 나왔다. 왼쪽은 동굴, 오른쪽은 다리.<br>
-<a class="b" href="#s3">1. 동굴</a><a class="b" href="#s4">2. 흔들다리</a></div>
-<div class="s" id="s2">해변에서 병 속 지도를 주웠다! 지도는 동굴을 가리킨다.<br>
-<a class="b" href="#s3">1. 동굴로 간다</a><a class="b" href="#s5">2. 무시하고 잔다</a></div>
-<div class="s" id="s3">동굴 안에 상자가 두 개. 금색 상자와 낡은 나무 상자.<br>
-<a class="b" href="#s6">1. 금색 상자</a><a class="b" href="#s7">2. 나무 상자</a></div>
-<div class="s" id="s4">다리가 끊어져 강에 빠졌다... 떠내려가 처음 해변으로.<br>
-<a class="b" href="#s0">처음부터</a></div>
-<div class="s" id="s5">자는 사이 밀물이 들어와 배가 떠내려갔다. 실패!<br>
-<a class="b" href="#s0">처음부터</a></div>
-<div class="s" id="s6">함정이었다! 바닥이 꺼진다. 실패!<br>
-<a class="b" href="#s0">처음부터</a></div>
-<div class="s" id="s7">진짜 보물이다!!! 축하해요, 클리어!<br>
-<a class="b" href="#s0">다시 하기</a></div>
+<p>(No script support: adventure game only)</p>
+<div class="s" id="s0"><b>Treasure Island</b><br>Your ship reached a strange island. Where to go?<br>
+<a class="b" href="#s1">1. Enter the jungle</a><a class="b" href="#s2">2. Walk along the beach</a></div>
+<div class="s" id="s1">A fork in the jungle. Left: a cave. Right: a bridge.<br>
+<a class="b" href="#s3">1. Cave</a><a class="b" href="#s4">2. Rope bridge</a></div>
+<div class="s" id="s2">You found a map in a bottle! It points to a cave.<br>
+<a class="b" href="#s3">1. Go to the cave</a><a class="b" href="#s5">2. Ignore it and sleep</a></div>
+<div class="s" id="s3">Two chests in the cave: a gold one and an old wooden one.<br>
+<a class="b" href="#s6">1. Gold chest</a><a class="b" href="#s7">2. Wooden chest</a></div>
+<div class="s" id="s4">The bridge broke! You fell in the river and washed back to the beach.<br>
+<a class="b" href="#s0">Start over</a></div>
+<div class="s" id="s5">The tide took your ship while you slept. Game over!<br>
+<a class="b" href="#s0">Start over</a></div>
+<div class="s" id="s6">A trap! The floor collapses. Game over!<br>
+<a class="b" href="#s0">Start over</a></div>
+<div class="s" id="s7">Real treasure!!! You win!<br>
+<a class="b" href="#s0">Play again</a></div>
 </noscript>
 
 <div id="menu" style="display:none">
-<p>숫자키로 고르세요</p>
-<a class="b" href="#" id="g1">1. 뱀게임</a>
-<a class="b" href="#" id="g2">2. 업다운 숫자</a>
+<p>Press a number key</p>
+<a class="b" href="#" id="g1">1. Snake</a>
+<a class="b" href="#" id="g2">2. Up-Down Number</a>
 </div>
 
 <div id="snake" style="display:none">
-<div id="m">5: 시작/멈춤</div>
+<div id="m">5: Start/Pause</div>
 <div id="board"></div>
-<div>2↑ 4← 6→ 8↓ (방향키도 됨)<br>점수 <b id="sc">0</b> · 최고 <b id="hi">0</b></div>
-<a class="b" href="#" id="bk1">0. 메뉴로</a>
+<div>2=Up 4=Left 6=Right 8=Down<br>Score <b id="sc">0</b> - Best <b id="hi">0</b></div>
+<a class="b" href="#" id="bk1">0. Menu</a>
 </div>
 
 <div id="updown" style="display:none">
-<p id="ud">1~100 사이 숫자를 맞혀보세요!</p>
-<input id="num" type="number"> <a class="b" href="#" id="go" style="display:inline;padding:4px 8px">확인</a>
-<p>시도: <b id="tr">0</b></p>
-<a class="b" href="#" id="again">다시 하기</a>
-<a class="b" href="#" id="bk2">0. 메뉴로</a>
+<p id="ud">Guess a number from 1 to 100!</p>
+<input id="num" type="number"> <a class="b" href="#" id="go" style="display:inline;padding:4px 8px">OK</a>
+<p>Tries: <b id="tr">0</b></p>
+<a class="b" href="#" id="again">Play again</a>
+<a class="b" href="#" id="bk2">0. Menu</a>
 </div>
 
 <script>
@@ -67,14 +67,14 @@ var screen='menu';
 function show(n){screen=n;$('menu').style.display=n=='menu'?'block':'none';$('snake').style.display=n=='snake'?'block':'none';$('updown').style.display=n=='updown'?'block':'none';stop();if(n=='snake')reset();if(n=='updown')newNum();}
 function on(id,f){$(id).onclick=function(e){f();return false}}
 
-/* ---- 뱀게임 ---- */
+/* snake */
 var N=14,C=15,cv=document.createElement('canvas'),cx=null,pre=null;
 if(cv.getContext){cv.width=N*C;cv.height=N*C;$('board').appendChild(cv);cx=cv.getContext('2d')}
 else{pre=document.createElement('pre');$('board').appendChild(pre)}
 var sn,dir,nd,food,timer=null,score,hi=0,dead;
 function rnd(){return Math.floor(Math.random()*N)}
 function placeFood(){var ok;do{food=[rnd(),rnd()];ok=true;for(var i=0;i<sn.length;i++)if(sn[i][0]==food[0]&&sn[i][1]==food[1])ok=false}while(!ok)}
-function reset(){sn=[[6,7],[5,7],[4,7]];dir=[1,0];nd=dir;score=0;dead=false;placeFood();$('sc').innerHTML=0;$('m').innerHTML='5: 시작/멈춤';draw()}
+function reset(){sn=[[6,7],[5,7],[4,7]];dir=[1,0];nd=dir;score=0;dead=false;placeFood();$('sc').innerHTML=0;$('m').innerHTML='5: Start/Pause';draw()}
 function draw(){
  if(cx){cx.fillStyle='#111';cx.fillRect(0,0,N*C,N*C);cx.fillStyle='#f44';cx.fillRect(food[0]*C+2,food[1]*C+2,C-4,C-4);
   for(var i=0;i<sn.length;i++){cx.fillStyle=i?'#4c4':'#9f9';cx.fillRect(sn[i][0]*C+1,sn[i][1]*C+1,C-2,C-2)}}
@@ -88,20 +88,20 @@ function step(){
  if(h[0]==food[0]&&h[1]==food[1]){score++;$('sc').innerHTML=score;if(score>hi){hi=score;$('hi').innerHTML=hi}placeFood();stop();timer=setInterval(step,Math.max(110,300-score*10))}
  else sn.pop();
  draw()}
-function over(){stop();dead=true;$('m').innerHTML='게임 오버! 5: 다시';}
+function over(){stop();dead=true;$('m').innerHTML='Game over! 5: Retry';}
 function stop(){if(timer){clearInterval(timer);timer=null}}
 function toggle(){if(dead){reset()}if(timer)stop();else timer=setInterval(step,Math.max(110,300-score*10))}
 function turn(x,y){if(x==-dir[0]&&y==-dir[1])return;nd=[x,y]}
 
-/* ---- 업다운 ---- */
+/* updown */
 var ans,tries;
-function newNum(){ans=Math.floor(Math.random()*100)+1;tries=0;$('tr').innerHTML=0;$('ud').innerHTML='1~100 사이 숫자를 맞혀보세요!';$('num').value=''}
-function guess(){var v=parseInt($('num').value,10);if(isNaN(v)){$('ud').innerHTML='숫자를 입력하세요';return}
+function newNum(){ans=Math.floor(Math.random()*100)+1;tries=0;$('tr').innerHTML=0;$('ud').innerHTML='Guess a number from 1 to 100!';$('num').value=''}
+function guess(){var v=parseInt($('num').value,10);if(isNaN(v)){$('ud').innerHTML='Enter a number';return}
  tries++;$('tr').innerHTML=tries;
- if(v<ans)$('ud').innerHTML=v+' → 업! ▲';else if(v>ans)$('ud').innerHTML=v+' → 다운! ▼';
- else $('ud').innerHTML='정답! '+ans+' ('+tries+'번 만에)';$('num').value=''}
+ if(v<ans)$('ud').innerHTML=v+' -> UP!';else if(v>ans)$('ud').innerHTML=v+' -> DOWN!';
+ else $('ud').innerHTML='Correct! '+ans+' ('+tries+' tries)';$('num').value=''}
 
-/* ---- 키 입력 ---- */
+/* keys */
 document.onkeydown=function(e){
  e=e||window.event;var k=e.keyCode||e.which;
  if(screen=='menu'){if(k==49||k==97){show('snake');return false}if(k==50||k==98){show('updown');return false}}
