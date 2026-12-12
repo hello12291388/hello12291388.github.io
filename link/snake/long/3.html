@@ -1,0 +1,4014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Snake 3</title>
+<meta name="claude:search" content="Turn-based snake for feature phone browsers without JavaScript. Each press of 2, 4, 6 or 8 moves the snake one square on a small board; eat the food to grow and reach the goal. Plain text board with keypad-style buttons.">
+<style>body{margin:0;padding:4px;background:#000;color:#fff;font:15px sans-serif}h1{font-size:20px;margin:4px 0;color:#7f7}a{color:#7cf}.b{display:block;margin:6px 0;padding:8px 6px;background:#1c2a1f;color:#fff;text-decoration:none;border:1px solid #4a7}.s{padding:4px 0 640px 0}pre{font:bold 22px/24px monospace;margin:6px 0;color:#9f9;background:#0c160f;padding:4px;border:2px solid #4a7;display:inline-block}.s a.b{display:block;width:auto}.s a{display:inline-block;width:64px;margin:2px;padding:8px 0;text-align:center;background:#1c2a1f;border:1px solid #4a7;color:#fff;text-decoration:none}.w{color:#7f7;font-weight:bold;font-size:20px}.l{color:#f77;font-weight:bold;font-size:20px}.h{color:#999;font-size:13px}</style>
+</head>
+<body>
+<div class="s" id="top"><h1>SNAKE (turn by turn)</h1><p>One key press = one step. Eat 4 food (*) to win. Do not hit the wall or yourself.</p><p class="h">@ head, o body, * food. Keys 2 4 6 8, or move to a button and press OK.</p><a class="b" href="#n0" accesskey="5">5. Continue</a><a class="b" href="../index.html" accesskey="0">0. Menu</a></div>
+<div class="s" id="n0">Food 2/4<br><pre>o o o o @
+. . . . .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="#nq" accesskey="8">8 Down</a></div>
+<div class="s" id="n1">Food 2/4<br><pre>o o o o .
+. . . @ .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#nr" accesskey="4">4 Left</a><a href="#ns" accesskey="6">6 Right</a><a href="#nt" accesskey="8">8 Down</a></div>
+<div class="s" id="n2">Food 2/4<br><pre>o o o . .
+. @ o . .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#nu" accesskey="4">4 Left</a><a href="#nv" accesskey="8">8 Down</a></div>
+<div class="s" id="n3">Food 2/4<br><pre>o o o . .
+. . o @ .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#nw" accesskey="2">2 Up</a><a href="#nx" accesskey="6">6 Right</a><a href="#ny" accesskey="8">8 Down</a></div>
+<div class="s" id="n4">Food 2/4<br><pre>o o o . .
+. . o . .
+. . @ . *
+. . . . .
+. . . . .</pre><br><a href="#nz" accesskey="4">4 Left</a><a href="#n10" accesskey="6">6 Right</a><a href="#n11" accesskey="8">8 Down</a></div>
+<div class="s" id="n5">Food 2/4<br><pre>o o @ . .
+. o o . .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n14" accesskey="6">6 Right</a></div>
+<div class="s" id="n6">Food 2/4<br><pre>o o . . .
+. o o @ .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#n15" accesskey="2">2 Up</a><a href="#n16" accesskey="6">6 Right</a><a href="#n17" accesskey="8">8 Down</a></div>
+<div class="s" id="n7">Food 2/4<br><pre>o o . . .
+. o o . .
+. . @ . *
+. . . . .
+. . . . .</pre><br><a href="#n18" accesskey="4">4 Left</a><a href="#n19" accesskey="6">6 Right</a><a href="#n1a" accesskey="8">8 Down</a></div>
+<div class="s" id="n8">Food 2/4<br><pre>o o . . .
+. o . . .
+@ o . . *
+. . . . .
+. . . . .</pre><br><a href="#n1b" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n1c" accesskey="8">8 Down</a></div>
+<div class="s" id="n9">Food 2/4<br><pre>o o . . .
+. o . . .
+. o @ . *
+. . . . .
+. . . . .</pre><br><a href="#n1d" accesskey="2">2 Up</a><a href="#n1e" accesskey="6">6 Right</a><a href="#n1f" accesskey="8">8 Down</a></div>
+<div class="s" id="na">Food 2/4<br><pre>o o . . .
+. o . . .
+. o . . *
+. @ . . .
+. . . . .</pre><br><a href="#n1g" accesskey="4">4 Left</a><a href="#n1h" accesskey="6">6 Right</a><a href="#n1i" accesskey="8">8 Down</a></div>
+<div class="s" id="nb">Food 2/4<br><pre>o . @ . .
+o o o . .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n3n" accesskey="4">4 Left</a><a href="#n3o" accesskey="6">6 Right</a></div>
+<div class="s" id="nc">Food 2/4<br><pre>o . . . .
+o o o @ .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#n3p" accesskey="2">2 Up</a><a href="#n3q" accesskey="6">6 Right</a><a href="#n3r" accesskey="8">8 Down</a></div>
+<div class="s" id="nd">Food 2/4<br><pre>o . . . .
+o o o . .
+. . @ . *
+. . . . .
+. . . . .</pre><br><a href="#n3s" accesskey="4">4 Left</a><a href="#n3t" accesskey="6">6 Right</a><a href="#n3u" accesskey="8">8 Down</a></div>
+<div class="s" id="ne">Food 2/4<br><pre>o . . . .
+o o . . .
+@ o . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n3v" accesskey="8">8 Down</a></div>
+<div class="s" id="nf">Food 2/4<br><pre>o . . . .
+o o . . .
+. o @ . *
+. . . . .
+. . . . .</pre><br><a href="#n3w" accesskey="2">2 Up</a><a href="#n3x" accesskey="6">6 Right</a><a href="#n3y" accesskey="8">8 Down</a></div>
+<div class="s" id="ng">Food 2/4<br><pre>o . . . .
+o o . . .
+. o . . *
+. @ . . .
+. . . . .</pre><br><a href="#n3z" accesskey="4">4 Left</a><a href="#n40" accesskey="6">6 Right</a><a href="#n41" accesskey="8">8 Down</a></div>
+<div class="s" id="nh">Food 2/4<br><pre>o . . . .
+o @ . . .
+o o . . *
+. . . . .
+. . . . .</pre><br><a href="#n42" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n43" accesskey="6">6 Right</a></div>
+<div class="s" id="ni">Food 2/4<br><pre>o . . . .
+o . . . .
+o o @ . *
+. . . . .
+. . . . .</pre><br><a href="#n44" accesskey="2">2 Up</a><a href="#n45" accesskey="6">6 Right</a><a href="#n46" accesskey="8">8 Down</a></div>
+<div class="s" id="nj">Food 2/4<br><pre>o . . . .
+o . . . .
+o o . . *
+. @ . . .
+. . . . .</pre><br><a href="#n47" accesskey="4">4 Left</a><a href="#n48" accesskey="6">6 Right</a><a href="#n49" accesskey="8">8 Down</a></div>
+<div class="s" id="nk">Food 2/4<br><pre>o . . . .
+o . . . .
+o . . . *
+o @ . . .
+. . . . .</pre><br><a href="#n4a" accesskey="2">2 Up</a><a href="#n4b" accesskey="6">6 Right</a><a href="#n4c" accesskey="8">8 Down</a></div>
+<div class="s" id="nl">Food 2/4<br><pre>o . . . .
+o . . . .
+o . . . *
+o . . . .
+@ . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#n4d" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nm">Food 2/4<br><pre>o o . . .
+o o @ . .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#nb" accesskey="2">2 Up</a><a href="#nc" accesskey="6">6 Right</a><a href="#nd" accesskey="8">8 Down</a></div>
+<div class="s" id="nn">Food 2/4<br><pre>o o . . .
+o o . . .
+. @ . . *
+. . . . .
+. . . . .</pre><br><a href="#ne" accesskey="4">4 Left</a><a href="#nf" accesskey="6">6 Right</a><a href="#ng" accesskey="8">8 Down</a></div>
+<div class="s" id="no">Food 2/4<br><pre>o o . . .
+o . . . .
+o @ . . *
+. . . . .
+. . . . .</pre><br><a href="#nh" accesskey="2">2 Up</a><a href="#ni" accesskey="6">6 Right</a><a href="#nj" accesskey="8">8 Down</a></div>
+<div class="s" id="np">Food 2/4<br><pre>o o . . .
+o . . . .
+o . . . *
+@ . . . .
+. . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#nk" accesskey="6">6 Right</a><a href="#nl" accesskey="8">8 Down</a></div>
+<div class="s" id="nq">Food 2/4<br><pre>. o o o o
+. . . . @
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#n1s" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a><a href="4.html#n1u" accesskey="8">8 Down</a></div>
+<div class="s" id="nr">Food 2/4<br><pre>. o o o .
+. . @ o .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n1t" accesskey="4">4 Left</a><a href="#n1u" accesskey="8">8 Down</a></div>
+<div class="s" id="ns">Food 2/4<br><pre>. o o o .
+. . . o @
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#n1v" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="4.html#n1y" accesskey="8">8 Down</a></div>
+<div class="s" id="nt">Food 2/4<br><pre>. o o o .
+. . . o .
+. . . @ *
+. . . . .
+. . . . .</pre><br><a href="#n1w" accesskey="4">4 Left</a><a href="4.html#n20" accesskey="6">6 Right</a><a href="#n1x" accesskey="8">8 Down</a></div>
+<div class="s" id="nu">Food 2/4<br><pre>. o o . .
+@ o o . .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#n1z" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n20" accesskey="8">8 Down</a></div>
+<div class="s" id="nv">Food 2/4<br><pre>. o o . .
+. o o . .
+. @ . . *
+. . . . .
+. . . . .</pre><br><a href="#n21" accesskey="4">4 Left</a><a href="#n22" accesskey="6">6 Right</a><a href="#n23" accesskey="8">8 Down</a></div>
+<div class="s" id="nw">Food 2/4<br><pre>. o o @ .
+. . o o .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n24" accesskey="6">6 Right</a></div>
+<div class="s" id="nx">Food 2/4<br><pre>. o o . .
+. . o o @
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#n25" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="4.html#n29" accesskey="8">8 Down</a></div>
+<div class="s" id="ny">Food 2/4<br><pre>. o o . .
+. . o o .
+. . . @ *
+. . . . .
+. . . . .</pre><br><a href="#n26" accesskey="4">4 Left</a><a href="4.html#n2b" accesskey="6">6 Right</a><a href="#n27" accesskey="8">8 Down</a></div>
+<div class="s" id="nz">Food 2/4<br><pre>. o o . .
+. . o . .
+. @ o . *
+. . . . .
+. . . . .</pre><br><a href="#n28" accesskey="2">2 Up</a><a href="#n29" accesskey="4">4 Left</a><a href="#n2a" accesskey="8">8 Down</a></div>
+<div class="s" id="n10">Food 2/4<br><pre>. o o . .
+. . o . .
+. . o @ *
+. . . . .
+. . . . .</pre><br><a href="#n2b" accesskey="2">2 Up</a><a href="4.html#n2h" accesskey="6">6 Right</a><a href="#n2c" accesskey="8">8 Down</a></div>
+<div class="s" id="n11">Food 2/4<br><pre>. o o . .
+. . o . .
+. . o . *
+. . @ . .
+. . . . .</pre><br><a href="#n2d" accesskey="4">4 Left</a><a href="#n2e" accesskey="6">6 Right</a><a href="#n2f" accesskey="8">8 Down</a></div>
+<div class="s" id="n12">Food 2/4<br><pre>. o . . .
+o o . . .
+o @ . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n4k" accesskey="6">6 Right</a><a href="#n4l" accesskey="8">8 Down</a></div>
+<div class="s" id="n13">Food 2/4<br><pre>. o . . .
+o o . . .
+o . . . *
+@ . . . .
+. . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#n4m" accesskey="6">6 Right</a><a href="#n4n" accesskey="8">8 Down</a></div>
+<div class="s" id="n14">Food 2/4<br><pre>. o o @ .
+. o o . .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n4p" accesskey="6">6 Right</a><a href="#n4q" accesskey="8">8 Down</a></div>
+<div class="s" id="n15">Food 2/4<br><pre>. o . @ .
+. o o o .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n4r" accesskey="4">4 Left</a><a href="#n4s" accesskey="6">6 Right</a></div>
+<div class="s" id="n16">Food 2/4<br><pre>. o . . .
+. o o o @
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#n4t" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="4.html#n2v" accesskey="8">8 Down</a></div>
+<div class="s" id="n17">Food 2/4<br><pre>. o . . .
+. o o o .
+. . . @ *
+. . . . .
+. . . . .</pre><br><a href="#n4u" accesskey="4">4 Left</a><a href="4.html#n2x" accesskey="6">6 Right</a><a href="#n4v" accesskey="8">8 Down</a></div>
+<div class="s" id="n18">Food 2/4<br><pre>. o . . .
+. o o . .
+. @ o . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n4w" accesskey="4">4 Left</a><a href="#n4x" accesskey="8">8 Down</a></div>
+<div class="s" id="n19">Food 2/4<br><pre>. o . . .
+. o o . .
+. . o @ *
+. . . . .
+. . . . .</pre><br><a href="#n4y" accesskey="2">2 Up</a><a href="4.html#n32" accesskey="6">6 Right</a><a href="#n4z" accesskey="8">8 Down</a></div>
+<div class="s" id="n1a">Food 2/4<br><pre>. o . . .
+. o o . .
+. . o . *
+. . @ . .
+. . . . .</pre><br><a href="#n50" accesskey="4">4 Left</a><a href="#n51" accesskey="6">6 Right</a><a href="#n52" accesskey="8">8 Down</a></div>
+<div class="s" id="n1b">Food 2/4<br><pre>. o . . .
+@ o . . .
+o o . . *
+. . . . .
+. . . . .</pre><br><a href="#n53" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a></div>
+<div class="s" id="n1c">Food 2/4<br><pre>. o . . .
+. o . . .
+o o . . *
+@ . . . .
+. . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#n54" accesskey="6">6 Right</a><a href="#n55" accesskey="8">8 Down</a></div>
+<div class="s" id="n1d">Food 2/4<br><pre>. o . . .
+. o @ . .
+. o o . *
+. . . . .
+. . . . .</pre><br><a href="#n56" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n57" accesskey="6">6 Right</a></div>
+<div class="s" id="n1e">Food 2/4<br><pre>. o . . .
+. o . . .
+. o o @ *
+. . . . .
+. . . . .</pre><br><a href="#n58" accesskey="2">2 Up</a><a href="4.html#n3d" accesskey="6">6 Right</a><a href="#n59" accesskey="8">8 Down</a></div>
+<div class="s" id="n1f">Food 2/4<br><pre>. o . . .
+. o . . .
+. o o . *
+. . @ . .
+. . . . .</pre><br><a href="#n5a" accesskey="4">4 Left</a><a href="#n5b" accesskey="6">6 Right</a><a href="#n5c" accesskey="8">8 Down</a></div>
+<div class="s" id="n1g">Food 2/4<br><pre>. o . . .
+. o . . .
+. o . . *
+@ o . . .
+. . . . .</pre><br><a href="#n5d" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n5e" accesskey="8">8 Down</a></div>
+<div class="s" id="n1h">Food 2/4<br><pre>. o . . .
+. o . . .
+. o . . *
+. o @ . .
+. . . . .</pre><br><a href="#n5f" accesskey="2">2 Up</a><a href="#n5g" accesskey="6">6 Right</a><a href="#n5h" accesskey="8">8 Down</a></div>
+<div class="s" id="n1i">Food 2/4<br><pre>. o . . .
+. o . . .
+. o . . *
+. o . . .
+. @ . . .</pre><br><a href="#n5i" accesskey="4">4 Left</a><a href="#n5j" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n1j">Food 2/4<br><pre>o o o . .
+o @ . . .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#nm" accesskey="6">6 Right</a><a href="#nn" accesskey="8">8 Down</a></div>
+<div class="s" id="n1k">Food 2/4<br><pre>o o o . .
+o . . . .
+@ . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#no" accesskey="6">6 Right</a><a href="#np" accesskey="8">8 Down</a></div>
+<div class="s" id="n1l">Food 2/4<br><pre>@ o o . .
+o o . . .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a></div>
+<div class="s" id="n1m">Food 2/4<br><pre>. o o . .
+o o . . .
+@ . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#n12" accesskey="6">6 Right</a><a href="#n13" accesskey="8">8 Down</a></div>
+<div class="s" id="n1n">Food 2/4<br><pre>. o o . .
+. o o @ .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#n15" accesskey="2">2 Up</a><a href="#n16" accesskey="6">6 Right</a><a href="#n17" accesskey="8">8 Down</a></div>
+<div class="s" id="n1o">Food 2/4<br><pre>. o o . .
+. o o . .
+. . @ . *
+. . . . .
+. . . . .</pre><br><a href="#n18" accesskey="4">4 Left</a><a href="#n19" accesskey="6">6 Right</a><a href="#n1a" accesskey="8">8 Down</a></div>
+<div class="s" id="n1p">Food 2/4<br><pre>. o o . .
+. o . . .
+@ o . . *
+. . . . .
+. . . . .</pre><br><a href="#n1b" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n1c" accesskey="8">8 Down</a></div>
+<div class="s" id="n1q">Food 2/4<br><pre>. o o . .
+. o . . .
+. o @ . *
+. . . . .
+. . . . .</pre><br><a href="#n1d" accesskey="2">2 Up</a><a href="#n1e" accesskey="6">6 Right</a><a href="#n1f" accesskey="8">8 Down</a></div>
+<div class="s" id="n1r">Food 2/4<br><pre>. o o . .
+. o . . .
+. o . . *
+. @ . . .
+. . . . .</pre><br><a href="#n1g" accesskey="4">4 Left</a><a href="#n1h" accesskey="6">6 Right</a><a href="#n1i" accesskey="8">8 Down</a></div>
+<div class="s" id="n1s">Food 2/4<br><pre>. . o o o
+. . . @ o
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n2s" accesskey="4">4 Left</a><a href="#n2t" accesskey="8">8 Down</a></div>
+<div class="s" id="n1t">Food 2/4<br><pre>. . o o .
+. @ o o .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#n2u" accesskey="2">2 Up</a><a href="#n2v" accesskey="4">4 Left</a><a href="#n2w" accesskey="8">8 Down</a></div>
+<div class="s" id="n1u">Food 2/4<br><pre>. . o o .
+. . o o .
+. . @ . *
+. . . . .
+. . . . .</pre><br><a href="#n2x" accesskey="4">4 Left</a><a href="#n2y" accesskey="6">6 Right</a><a href="#n2z" accesskey="8">8 Down</a></div>
+<div class="s" id="n1v">Food 2/4<br><pre>. . o o @
+. . . o o
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a></div>
+<div class="s" id="n1w">Food 2/4<br><pre>. . o o .
+. . . o .
+. . @ o *
+. . . . .
+. . . . .</pre><br><a href="#n30" accesskey="2">2 Up</a><a href="#n31" accesskey="4">4 Left</a><a href="#n32" accesskey="8">8 Down</a></div>
+<div class="s" id="n1x">Food 2/4<br><pre>. . o o .
+. . . o .
+. . . o *
+. . . @ .
+. . . . .</pre><br><a href="#n33" accesskey="4">4 Left</a><a href="#n34" accesskey="6">6 Right</a><a href="#n35" accesskey="8">8 Down</a></div>
+<div class="s" id="n1y">Food 2/4<br><pre>@ o o . .
+. o o . .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n5q" accesskey="8">8 Down</a></div>
+<div class="s" id="n1z">Food 2/4<br><pre>@ . o . .
+o o o . .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n5s" accesskey="6">6 Right</a></div>
+<div class="s" id="n20">Food 2/4<br><pre>. . o . .
+o o o . .
+@ . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#n5t" accesskey="6">6 Right</a><a href="#n5u" accesskey="8">8 Down</a></div>
+<div class="s" id="n21">Food 2/4<br><pre>. . o . .
+. o o . .
+@ o . . *
+. . . . .
+. . . . .</pre><br><a href="#n5v" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n5w" accesskey="8">8 Down</a></div>
+<div class="s" id="n22">Food 2/4<br><pre>. . o . .
+. o o . .
+. o @ . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n5x" accesskey="6">6 Right</a><a href="#n5y" accesskey="8">8 Down</a></div>
+<div class="s" id="n23">Food 2/4<br><pre>. . o . .
+. o o . .
+. o . . *
+. @ . . .
+. . . . .</pre><br><a href="#n5z" accesskey="4">4 Left</a><a href="#n60" accesskey="6">6 Right</a><a href="#n61" accesskey="8">8 Down</a></div>
+<div class="s" id="n24">Food 2/4<br><pre>. . o o @
+. . o o .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="#n63" accesskey="8">8 Down</a></div>
+<div class="s" id="n25">Food 2/4<br><pre>. . o . @
+. . o o o
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n64" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a></div>
+<div class="s" id="n26">Food 2/4<br><pre>. . o . .
+. . o o .
+. . @ o *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n65" accesskey="4">4 Left</a><a href="#n66" accesskey="8">8 Down</a></div>
+<div class="s" id="n27">Food 2/4<br><pre>. . o . .
+. . o o .
+. . . o *
+. . . @ .
+. . . . .</pre><br><a href="#n67" accesskey="4">4 Left</a><a href="#n68" accesskey="6">6 Right</a><a href="#n69" accesskey="8">8 Down</a></div>
+<div class="s" id="n28">Food 2/4<br><pre>. . o . .
+. @ o . .
+. o o . *
+. . . . .
+. . . . .</pre><br><a href="#n6a" accesskey="2">2 Up</a><a href="#n6b" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a></div>
+<div class="s" id="n29">Food 2/4<br><pre>. . o . .
+. . o . .
+@ o o . *
+. . . . .
+. . . . .</pre><br><a href="#n6c" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n6d" accesskey="8">8 Down</a></div>
+<div class="s" id="n2a">Food 2/4<br><pre>. . o . .
+. . o . .
+. o o . *
+. @ . . .
+. . . . .</pre><br><a href="#n6e" accesskey="4">4 Left</a><a href="#n6f" accesskey="6">6 Right</a><a href="#n6g" accesskey="8">8 Down</a></div>
+<div class="s" id="n2b">Food 2/4<br><pre>. . o . .
+. . o @ .
+. . o o *
+. . . . .
+. . . . .</pre><br><a href="#n6h" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n6i" accesskey="6">6 Right</a></div>
+<div class="s" id="n2c">Food 2/4<br><pre>. . o . .
+. . o . .
+. . o o *
+. . . @ .
+. . . . .</pre><br><a href="#n6j" accesskey="4">4 Left</a><a href="#n6k" accesskey="6">6 Right</a><a href="#n6l" accesskey="8">8 Down</a></div>
+<div class="s" id="n2d">Food 2/4<br><pre>. . o . .
+. . o . .
+. . o . *
+. @ o . .
+. . . . .</pre><br><a href="#n6m" accesskey="2">2 Up</a><a href="#n6n" accesskey="4">4 Left</a><a href="#n6o" accesskey="8">8 Down</a></div>
+<div class="s" id="n2e">Food 2/4<br><pre>. . o . .
+. . o . .
+. . o . *
+. . o @ .
+. . . . .</pre><br><a href="#n6p" accesskey="2">2 Up</a><a href="#n6q" accesskey="6">6 Right</a><a href="#n6r" accesskey="8">8 Down</a></div>
+<div class="s" id="n2f">Food 2/4<br><pre>. . o . .
+. . o . .
+. . o . *
+. . o . .
+. . @ . .</pre><br><a href="#n6s" accesskey="4">4 Left</a><a href="#n6t" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n2g">Food 2/4<br><pre>o o o o .
+@ . . . .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#n1j" accesskey="6">6 Right</a><a href="#n1k" accesskey="8">8 Down</a></div>
+<div class="s" id="n2h">Food 2/4<br><pre>. o o o .
+@ o . . .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#n1l" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n1m" accesskey="8">8 Down</a></div>
+<div class="s" id="n2i">Food 2/4<br><pre>. o o o .
+. o @ . .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n1n" accesskey="6">6 Right</a><a href="#n1o" accesskey="8">8 Down</a></div>
+<div class="s" id="n2j">Food 2/4<br><pre>. o o o .
+. o . . .
+. @ . . *
+. . . . .
+. . . . .</pre><br><a href="#n1p" accesskey="4">4 Left</a><a href="#n1q" accesskey="6">6 Right</a><a href="#n1r" accesskey="8">8 Down</a></div>
+<div class="s" id="n2k">Food 2/4<br><pre>. @ o o .
+. o o . .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n1y" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a></div>
+<div class="s" id="n2l">Food 2/4<br><pre>. . o o .
+@ o o . .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#n1z" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n20" accesskey="8">8 Down</a></div>
+<div class="s" id="n2m">Food 2/4<br><pre>. . o o .
+. o o . .
+. @ . . *
+. . . . .
+. . . . .</pre><br><a href="#n21" accesskey="4">4 Left</a><a href="#n22" accesskey="6">6 Right</a><a href="#n23" accesskey="8">8 Down</a></div>
+<div class="s" id="n2n">Food 2/4<br><pre>. . o o .
+. . o o @
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#n25" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="4.html#n6b" accesskey="8">8 Down</a></div>
+<div class="s" id="n2o">Food 2/4<br><pre>. . o o .
+. . o o .
+. . . @ *
+. . . . .
+. . . . .</pre><br><a href="#n26" accesskey="4">4 Left</a><a href="4.html#n6d" accesskey="6">6 Right</a><a href="#n27" accesskey="8">8 Down</a></div>
+<div class="s" id="n2p">Food 2/4<br><pre>. . o o .
+. . o . .
+. @ o . *
+. . . . .
+. . . . .</pre><br><a href="#n28" accesskey="2">2 Up</a><a href="#n29" accesskey="4">4 Left</a><a href="#n2a" accesskey="8">8 Down</a></div>
+<div class="s" id="n2q">Food 2/4<br><pre>. . o o .
+. . o . .
+. . o @ *
+. . . . .
+. . . . .</pre><br><a href="#n2b" accesskey="2">2 Up</a><a href="4.html#n6j" accesskey="6">6 Right</a><a href="#n2c" accesskey="8">8 Down</a></div>
+<div class="s" id="n2r">Food 2/4<br><pre>. . o o .
+. . o . .
+. . o . *
+. . @ . .
+. . . . .</pre><br><a href="#n2d" accesskey="4">4 Left</a><a href="#n2e" accesskey="6">6 Right</a><a href="#n2f" accesskey="8">8 Down</a></div>
+<div class="s" id="n2s">Food 2/4<br><pre>. . . o o
+. . @ o o
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#n3b" accesskey="2">2 Up</a><a href="#n3c" accesskey="4">4 Left</a><a href="#n3d" accesskey="8">8 Down</a></div>
+<div class="s" id="n2t">Food 2/4<br><pre>. . . o o
+. . . o o
+. . . @ *
+. . . . .
+. . . . .</pre><br><a href="#n3e" accesskey="4">4 Left</a><a href="4.html#n6s" accesskey="6">6 Right</a><a href="#n3f" accesskey="8">8 Down</a></div>
+<div class="s" id="n2u">Food 2/4<br><pre>. @ . o .
+. o o o .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n71" accesskey="4">4 Left</a><a href="#n72" accesskey="6">6 Right</a></div>
+<div class="s" id="n2v">Food 2/4<br><pre>. . . o .
+@ o o o .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#n73" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n74" accesskey="8">8 Down</a></div>
+<div class="s" id="n2w">Food 2/4<br><pre>. . . o .
+. o o o .
+. @ . . *
+. . . . .
+. . . . .</pre><br><a href="#n75" accesskey="4">4 Left</a><a href="#n76" accesskey="6">6 Right</a><a href="#n77" accesskey="8">8 Down</a></div>
+<div class="s" id="n2x">Food 2/4<br><pre>. . . o .
+. . o o .
+. @ o . *
+. . . . .
+. . . . .</pre><br><a href="#n78" accesskey="2">2 Up</a><a href="#n79" accesskey="4">4 Left</a><a href="#n7a" accesskey="8">8 Down</a></div>
+<div class="s" id="n2y">Food 2/4<br><pre>. . . o .
+. . o o .
+. . o @ *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="4.html#n79" accesskey="6">6 Right</a><a href="#n7b" accesskey="8">8 Down</a></div>
+<div class="s" id="n2z">Food 2/4<br><pre>. . . o .
+. . o o .
+. . o . *
+. . @ . .
+. . . . .</pre><br><a href="#n7c" accesskey="4">4 Left</a><a href="#n7d" accesskey="6">6 Right</a><a href="#n7e" accesskey="8">8 Down</a></div>
+<div class="s" id="n30">Food 2/4<br><pre>. . . o .
+. . @ o .
+. . o o *
+. . . . .
+. . . . .</pre><br><a href="#n7h" accesskey="2">2 Up</a><a href="#n7i" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a></div>
+<div class="s" id="n31">Food 2/4<br><pre>. . . o .
+. . . o .
+. @ o o *
+. . . . .
+. . . . .</pre><br><a href="#n7j" accesskey="2">2 Up</a><a href="#n7k" accesskey="4">4 Left</a><a href="#n7l" accesskey="8">8 Down</a></div>
+<div class="s" id="n32">Food 2/4<br><pre>. . . o .
+. . . o .
+. . o o *
+. . @ . .
+. . . . .</pre><br><a href="#n7m" accesskey="4">4 Left</a><a href="#n7n" accesskey="6">6 Right</a><a href="#n7o" accesskey="8">8 Down</a></div>
+<div class="s" id="n33">Food 2/4<br><pre>. . . o .
+. . . o .
+. . . o *
+. . @ o .
+. . . . .</pre><br><a href="#n7q" accesskey="2">2 Up</a><a href="#n7r" accesskey="4">4 Left</a><a href="#n7s" accesskey="8">8 Down</a></div>
+<div class="s" id="n34">Food 2/4<br><pre>. . . o .
+. . . o .
+. . . o *
+. . . o @
+. . . . .</pre><br><a href="4.html#n7s" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="#n7t" accesskey="8">8 Down</a></div>
+<div class="s" id="n35">Food 2/4<br><pre>. . . o .
+. . . o .
+. . . o *
+. . . o .
+. . . @ .</pre><br><a href="#n7u" accesskey="4">4 Left</a><a href="#n7v" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n36">Food 2/4<br><pre>@ o o o o
+. . . . .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n2g" accesskey="8">8 Down</a></div>
+<div class="s" id="n37">Food 2/4<br><pre>. o o o o
+. @ . . .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#n2h" accesskey="4">4 Left</a><a href="#n2i" accesskey="6">6 Right</a><a href="#n2j" accesskey="8">8 Down</a></div>
+<div class="s" id="n38">Food 2/4<br><pre>. . o o o
+. @ o . .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#n2k" accesskey="2">2 Up</a><a href="#n2l" accesskey="4">4 Left</a><a href="#n2m" accesskey="8">8 Down</a></div>
+<div class="s" id="n39">Food 2/4<br><pre>. . o o o
+. . o @ .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n2n" accesskey="6">6 Right</a><a href="#n2o" accesskey="8">8 Down</a></div>
+<div class="s" id="n3a">Food 2/4<br><pre>. . o o o
+. . o . .
+. . @ . *
+. . . . .
+. . . . .</pre><br><a href="#n2p" accesskey="4">4 Left</a><a href="#n2q" accesskey="6">6 Right</a><a href="#n2r" accesskey="8">8 Down</a></div>
+<div class="s" id="n3b">Food 2/4<br><pre>. . @ . o
+. . o o o
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n7y" accesskey="4">4 Left</a><a href="#n7z" accesskey="6">6 Right</a></div>
+<div class="s" id="n3c">Food 2/4<br><pre>. . . . o
+. @ o o o
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#n80" accesskey="2">2 Up</a><a href="#n81" accesskey="4">4 Left</a><a href="#n82" accesskey="8">8 Down</a></div>
+<div class="s" id="n3d">Food 2/4<br><pre>. . . . o
+. . o o o
+. . @ . *
+. . . . .
+. . . . .</pre><br><a href="#n83" accesskey="4">4 Left</a><a href="#n84" accesskey="6">6 Right</a><a href="#n85" accesskey="8">8 Down</a></div>
+<div class="s" id="n3e">Food 2/4<br><pre>. . . . o
+. . . o o
+. . @ o *
+. . . . .
+. . . . .</pre><br><a href="#n86" accesskey="2">2 Up</a><a href="#n87" accesskey="4">4 Left</a><a href="#n88" accesskey="8">8 Down</a></div>
+<div class="s" id="n3f">Food 2/4<br><pre>. . . . o
+. . . o o
+. . . o *
+. . . @ .
+. . . . .</pre><br><a href="#n89" accesskey="4">4 Left</a><a href="#n8a" accesskey="6">6 Right</a><a href="#n8b" accesskey="8">8 Down</a></div>
+<div class="s" id="n3g">Food 2/4<br><pre>. . . . o
+. . . . o
+. . . . o
+. . . . o
+* . . . @</pre><br><a href="#n8c" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n3h">Food 2/4<br><pre>o o o @ .
+o . . . .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n0" accesskey="6">6 Right</a><a href="#n1" accesskey="8">8 Down</a></div>
+<div class="s" id="n3i">Food 2/4<br><pre>o o o . .
+o . @ . .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#n2" accesskey="4">4 Left</a><a href="#n3" accesskey="6">6 Right</a><a href="#n4" accesskey="8">8 Down</a></div>
+<div class="s" id="n3j">Food 2/4<br><pre>o o . . .
+o o @ . .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#n5" accesskey="2">2 Up</a><a href="#n6" accesskey="6">6 Right</a><a href="#n7" accesskey="8">8 Down</a></div>
+<div class="s" id="n3k">Food 2/4<br><pre>o o . . .
+o o . . .
+. @ . . *
+. . . . .
+. . . . .</pre><br><a href="#n8" accesskey="4">4 Left</a><a href="#n9" accesskey="6">6 Right</a><a href="#na" accesskey="8">8 Down</a></div>
+<div class="s" id="n3l">Food 2/4<br><pre>. o o @ .
+o o . . .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n4f" accesskey="6">6 Right</a><a href="#n4g" accesskey="8">8 Down</a></div>
+<div class="s" id="n3m">Food 2/4<br><pre>. o o . .
+o o @ . .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#n4h" accesskey="6">6 Right</a><a href="#n4i" accesskey="8">8 Down</a></div>
+<div class="s" id="n3n">Food 2/4<br><pre>. @ o . .
+o o o . .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n4o" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n3o">Food 2/4<br><pre>. . o @ .
+o o o . .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n4p" accesskey="6">6 Right</a><a href="#n4q" accesskey="8">8 Down</a></div>
+<div class="s" id="n3p">Food 2/4<br><pre>. . . @ .
+o o o o .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n4r" accesskey="4">4 Left</a><a href="#n4s" accesskey="6">6 Right</a></div>
+<div class="s" id="n3q">Food 2/4<br><pre>. . . . .
+o o o o @
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#n4t" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="4.html#n9s" accesskey="8">8 Down</a></div>
+<div class="s" id="n3r">Food 2/4<br><pre>. . . . .
+o o o o .
+. . . @ *
+. . . . .
+. . . . .</pre><br><a href="#n4u" accesskey="4">4 Left</a><a href="4.html#n9u" accesskey="6">6 Right</a><a href="#n4v" accesskey="8">8 Down</a></div>
+<div class="s" id="n3s">Food 2/4<br><pre>. . . . .
+o o o . .
+. @ o . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n4w" accesskey="4">4 Left</a><a href="#n4x" accesskey="8">8 Down</a></div>
+<div class="s" id="n3t">Food 2/4<br><pre>. . . . .
+o o o . .
+. . o @ *
+. . . . .
+. . . . .</pre><br><a href="#n4y" accesskey="2">2 Up</a><a href="4.html#n9z" accesskey="6">6 Right</a><a href="#n4z" accesskey="8">8 Down</a></div>
+<div class="s" id="n3u">Food 2/4<br><pre>. . . . .
+o o o . .
+. . o . *
+. . @ . .
+. . . . .</pre><br><a href="#n50" accesskey="4">4 Left</a><a href="#n51" accesskey="6">6 Right</a><a href="#n52" accesskey="8">8 Down</a></div>
+<div class="s" id="n3v">Food 2/4<br><pre>. . . . .
+o o . . .
+o o . . *
+@ . . . .
+. . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#n54" accesskey="6">6 Right</a><a href="#n55" accesskey="8">8 Down</a></div>
+<div class="s" id="n3w">Food 2/4<br><pre>. . . . .
+o o @ . .
+. o o . *
+. . . . .
+. . . . .</pre><br><a href="#n56" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n57" accesskey="6">6 Right</a></div>
+<div class="s" id="n3x">Food 2/4<br><pre>. . . . .
+o o . . .
+. o o @ *
+. . . . .
+. . . . .</pre><br><a href="#n58" accesskey="2">2 Up</a><a href="4.html#na9" accesskey="6">6 Right</a><a href="#n59" accesskey="8">8 Down</a></div>
+<div class="s" id="n3y">Food 2/4<br><pre>. . . . .
+o o . . .
+. o o . *
+. . @ . .
+. . . . .</pre><br><a href="#n5a" accesskey="4">4 Left</a><a href="#n5b" accesskey="6">6 Right</a><a href="#n5c" accesskey="8">8 Down</a></div>
+<div class="s" id="n3z">Food 2/4<br><pre>. . . . .
+o o . . .
+. o . . *
+@ o . . .
+. . . . .</pre><br><a href="#n5d" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n5e" accesskey="8">8 Down</a></div>
+<div class="s" id="n40">Food 2/4<br><pre>. . . . .
+o o . . .
+. o . . *
+. o @ . .
+. . . . .</pre><br><a href="#n5f" accesskey="2">2 Up</a><a href="#n5g" accesskey="6">6 Right</a><a href="#n5h" accesskey="8">8 Down</a></div>
+<div class="s" id="n41">Food 2/4<br><pre>. . . . .
+o o . . .
+. o . . *
+. o . . .
+. @ . . .</pre><br><a href="#n5i" accesskey="4">4 Left</a><a href="#n5j" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n42">Food 2/4<br><pre>. @ . . .
+o o . . .
+o o . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n8m" accesskey="4">4 Left</a><a href="#n8n" accesskey="6">6 Right</a></div>
+<div class="s" id="n43">Food 2/4<br><pre>. . . . .
+o o @ . .
+o o . . *
+. . . . .
+. . . . .</pre><br><a href="#n8p" accesskey="2">2 Up</a><a href="#n8q" accesskey="6">6 Right</a><a href="#n8r" accesskey="8">8 Down</a></div>
+<div class="s" id="n44">Food 2/4<br><pre>. . . . .
+o . @ . .
+o o o . *
+. . . . .
+. . . . .</pre><br><a href="#n8s" accesskey="2">2 Up</a><a href="#n8t" accesskey="4">4 Left</a><a href="#n8u" accesskey="6">6 Right</a></div>
+<div class="s" id="n45">Food 2/4<br><pre>. . . . .
+o . . . .
+o o o @ *
+. . . . .
+. . . . .</pre><br><a href="#n8v" accesskey="2">2 Up</a><a href="4.html#nau" accesskey="6">6 Right</a><a href="#n8w" accesskey="8">8 Down</a></div>
+<div class="s" id="n46">Food 2/4<br><pre>. . . . .
+o . . . .
+o o o . *
+. . @ . .
+. . . . .</pre><br><a href="#n8x" accesskey="4">4 Left</a><a href="#n8y" accesskey="6">6 Right</a><a href="#n8z" accesskey="8">8 Down</a></div>
+<div class="s" id="n47">Food 2/4<br><pre>. . . . .
+o . . . .
+o o . . *
+@ o . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n90" accesskey="8">8 Down</a></div>
+<div class="s" id="n48">Food 2/4<br><pre>. . . . .
+o . . . .
+o o . . *
+. o @ . .
+. . . . .</pre><br><a href="#n91" accesskey="2">2 Up</a><a href="#n92" accesskey="6">6 Right</a><a href="#n93" accesskey="8">8 Down</a></div>
+<div class="s" id="n49">Food 2/4<br><pre>. . . . .
+o . . . .
+o o . . *
+. o . . .
+. @ . . .</pre><br><a href="#n94" accesskey="4">4 Left</a><a href="#n95" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n4a">Food 2/4<br><pre>. . . . .
+o . . . .
+o @ . . *
+o o . . .
+. . . . .</pre><br><a href="#n96" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n97" accesskey="6">6 Right</a></div>
+<div class="s" id="n4b">Food 2/4<br><pre>. . . . .
+o . . . .
+o . . . *
+o o @ . .
+. . . . .</pre><br><a href="#n98" accesskey="2">2 Up</a><a href="#n99" accesskey="6">6 Right</a><a href="#n9a" accesskey="8">8 Down</a></div>
+<div class="s" id="n4c">Food 2/4<br><pre>. . . . .
+o . . . .
+o . . . *
+o o . . .
+. @ . . .</pre><br><a href="#n9b" accesskey="4">4 Left</a><a href="#n9c" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n4d">Food 2/4<br><pre>. . . . .
+o . . . .
+o . . . *
+o . . . .
+o @ . . .</pre><br><a href="#n9d" accesskey="2">2 Up</a><a href="#n9e" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n4e">Food 2/4<br><pre>o o . . .
+o o . . .
+@ . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#no" accesskey="6">6 Right</a><a href="#np" accesskey="8">8 Down</a></div>
+<div class="s" id="n4f">Food 2/4<br><pre>. o o o @
+. o . . .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="#nq" accesskey="8">8 Down</a></div>
+<div class="s" id="n4g">Food 2/4<br><pre>. o o o .
+. o . @ .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#nr" accesskey="4">4 Left</a><a href="#ns" accesskey="6">6 Right</a><a href="#nt" accesskey="8">8 Down</a></div>
+<div class="s" id="n4h">Food 2/4<br><pre>. o o . .
+. o o @ .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#nw" accesskey="2">2 Up</a><a href="#nx" accesskey="6">6 Right</a><a href="#ny" accesskey="8">8 Down</a></div>
+<div class="s" id="n4i">Food 2/4<br><pre>. o o . .
+. o o . .
+. . @ . *
+. . . . .
+. . . . .</pre><br><a href="#nz" accesskey="4">4 Left</a><a href="#n10" accesskey="6">6 Right</a><a href="#n11" accesskey="8">8 Down</a></div>
+<div class="s" id="n4j">Food 2/4<br><pre>o o @ . .
+o o . . .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n3h" accesskey="6">6 Right</a><a href="#n3i" accesskey="8">8 Down</a></div>
+<div class="s" id="n4k">Food 2/4<br><pre>. . . . .
+o o . . .
+o o @ . *
+. . . . .
+. . . . .</pre><br><a href="#n44" accesskey="2">2 Up</a><a href="#n45" accesskey="6">6 Right</a><a href="#n46" accesskey="8">8 Down</a></div>
+<div class="s" id="n4l">Food 2/4<br><pre>. . . . .
+o o . . .
+o o . . *
+. @ . . .
+. . . . .</pre><br><a href="#n47" accesskey="4">4 Left</a><a href="#n48" accesskey="6">6 Right</a><a href="#n49" accesskey="8">8 Down</a></div>
+<div class="s" id="n4m">Food 2/4<br><pre>. . . . .
+o o . . .
+o . . . *
+o @ . . .
+. . . . .</pre><br><a href="#n4a" accesskey="2">2 Up</a><a href="#n4b" accesskey="6">6 Right</a><a href="#n4c" accesskey="8">8 Down</a></div>
+<div class="s" id="n4n">Food 2/4<br><pre>. . . . .
+o o . . .
+o . . . *
+o . . . .
+@ . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#n4d" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n4o">Food 2/4<br><pre>@ o o . .
+. o o . .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n5k" accesskey="8">8 Down</a></div>
+<div class="s" id="n4p">Food 2/4<br><pre>. . o o @
+. o o . .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="#n5n" accesskey="8">8 Down</a></div>
+<div class="s" id="n4q">Food 2/4<br><pre>. . o o .
+. o o @ .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#n5o" accesskey="6">6 Right</a><a href="#n5p" accesskey="8">8 Down</a></div>
+<div class="s" id="n4r">Food 2/4<br><pre>. . @ o .
+. o o o .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n62" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n4s">Food 2/4<br><pre>. . . o @
+. o o o .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="#n63" accesskey="8">8 Down</a></div>
+<div class="s" id="n4t">Food 2/4<br><pre>. . . . @
+. o o o o
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n64" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a></div>
+<div class="s" id="n4u">Food 2/4<br><pre>. . . . .
+. o o o .
+. . @ o *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n65" accesskey="4">4 Left</a><a href="#n66" accesskey="8">8 Down</a></div>
+<div class="s" id="n4v">Food 2/4<br><pre>. . . . .
+. o o o .
+. . . o *
+. . . @ .
+. . . . .</pre><br><a href="#n67" accesskey="4">4 Left</a><a href="#n68" accesskey="6">6 Right</a><a href="#n69" accesskey="8">8 Down</a></div>
+<div class="s" id="n4w">Food 2/4<br><pre>. . . . .
+. o o . .
+@ o o . *
+. . . . .
+. . . . .</pre><br><a href="#n6c" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n6d" accesskey="8">8 Down</a></div>
+<div class="s" id="n4x">Food 2/4<br><pre>. . . . .
+. o o . .
+. o o . *
+. @ . . .
+. . . . .</pre><br><a href="#n6e" accesskey="4">4 Left</a><a href="#n6f" accesskey="6">6 Right</a><a href="#n6g" accesskey="8">8 Down</a></div>
+<div class="s" id="n4y">Food 2/4<br><pre>. . . . .
+. o o @ .
+. . o o *
+. . . . .
+. . . . .</pre><br><a href="#n6h" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n6i" accesskey="6">6 Right</a></div>
+<div class="s" id="n4z">Food 2/4<br><pre>. . . . .
+. o o . .
+. . o o *
+. . . @ .
+. . . . .</pre><br><a href="#n6j" accesskey="4">4 Left</a><a href="#n6k" accesskey="6">6 Right</a><a href="#n6l" accesskey="8">8 Down</a></div>
+<div class="s" id="n50">Food 2/4<br><pre>. . . . .
+. o o . .
+. . o . *
+. @ o . .
+. . . . .</pre><br><a href="#n6m" accesskey="2">2 Up</a><a href="#n6n" accesskey="4">4 Left</a><a href="#n6o" accesskey="8">8 Down</a></div>
+<div class="s" id="n51">Food 2/4<br><pre>. . . . .
+. o o . .
+. . o . *
+. . o @ .
+. . . . .</pre><br><a href="#n6p" accesskey="2">2 Up</a><a href="#n6q" accesskey="6">6 Right</a><a href="#n6r" accesskey="8">8 Down</a></div>
+<div class="s" id="n52">Food 2/4<br><pre>. . . . .
+. o o . .
+. . o . *
+. . o . .
+. . @ . .</pre><br><a href="#n6s" accesskey="4">4 Left</a><a href="#n6t" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n53">Food 2/4<br><pre>@ . . . .
+o o . . .
+o o . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n9r" accesskey="6">6 Right</a></div>
+<div class="s" id="n54">Food 2/4<br><pre>. . . . .
+. o . . .
+o o . . *
+o @ . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n9u" accesskey="6">6 Right</a><a href="#n9v" accesskey="8">8 Down</a></div>
+<div class="s" id="n55">Food 2/4<br><pre>. . . . .
+. o . . .
+o o . . *
+o . . . .
+@ . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#n9w" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n56">Food 2/4<br><pre>. . @ . .
+. o o . .
+. o o . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n9x" accesskey="4">4 Left</a><a href="#n9y" accesskey="6">6 Right</a></div>
+<div class="s" id="n57">Food 2/4<br><pre>. . . . .
+. o o @ .
+. o o . *
+. . . . .
+. . . . .</pre><br><a href="#na1" accesskey="2">2 Up</a><a href="#na2" accesskey="6">6 Right</a><a href="#na3" accesskey="8">8 Down</a></div>
+<div class="s" id="n58">Food 2/4<br><pre>. . . . .
+. o . @ .
+. o o o *
+. . . . .
+. . . . .</pre><br><a href="#na4" accesskey="2">2 Up</a><a href="#na5" accesskey="4">4 Left</a><a href="#na6" accesskey="6">6 Right</a></div>
+<div class="s" id="n59">Food 2/4<br><pre>. . . . .
+. o . . .
+. o o o *
+. . . @ .
+. . . . .</pre><br><a href="#na7" accesskey="4">4 Left</a><a href="#na8" accesskey="6">6 Right</a><a href="#na9" accesskey="8">8 Down</a></div>
+<div class="s" id="n5a">Food 2/4<br><pre>. . . . .
+. o . . .
+. o o . *
+. @ o . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#naa" accesskey="4">4 Left</a><a href="#nab" accesskey="8">8 Down</a></div>
+<div class="s" id="n5b">Food 2/4<br><pre>. . . . .
+. o . . .
+. o o . *
+. . o @ .
+. . . . .</pre><br><a href="#nac" accesskey="2">2 Up</a><a href="#nad" accesskey="6">6 Right</a><a href="#nae" accesskey="8">8 Down</a></div>
+<div class="s" id="n5c">Food 2/4<br><pre>. . . . .
+. o . . .
+. o o . *
+. . o . .
+. . @ . .</pre><br><a href="#naf" accesskey="4">4 Left</a><a href="#nag" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n5d">Food 2/4<br><pre>. . . . .
+. o . . .
+@ o . . *
+o o . . .
+. . . . .</pre><br><a href="#nah" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a></div>
+<div class="s" id="n5e">Food 2/4<br><pre>. . . . .
+. o . . .
+. o . . *
+o o . . .
+@ . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#nai" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n5f">Food 2/4<br><pre>. . . . .
+. o . . .
+. o @ . *
+. o o . .
+. . . . .</pre><br><a href="#naj" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#nak" accesskey="6">6 Right</a></div>
+<div class="s" id="n5g">Food 2/4<br><pre>. . . . .
+. o . . .
+. o . . *
+. o o @ .
+. . . . .</pre><br><a href="#nal" accesskey="2">2 Up</a><a href="#nam" accesskey="6">6 Right</a><a href="#nan" accesskey="8">8 Down</a></div>
+<div class="s" id="n5h">Food 2/4<br><pre>. . . . .
+. o . . .
+. o . . *
+. o o . .
+. . @ . .</pre><br><a href="#nao" accesskey="4">4 Left</a><a href="#nap" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n5i">Food 2/4<br><pre>. . . . .
+. o . . .
+. o . . *
+. o . . .
+@ o . . .</pre><br><a href="#naq" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n5j">Food 2/4<br><pre>. . . . .
+. o . . .
+. o . . *
+. o . . .
+. o @ . .</pre><br><a href="#nar" accesskey="2">2 Up</a><a href="#nas" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n5k">Food 2/4<br><pre>o o o . .
+@ . o . .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#n1j" accesskey="6">6 Right</a><a href="#n1k" accesskey="8">8 Down</a></div>
+<div class="s" id="n5l">Food 2/4<br><pre>. o o . .
+@ o o . .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#n1l" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n1m" accesskey="8">8 Down</a></div>
+<div class="s" id="n5m">Food 2/4<br><pre>. o o . .
+. o o . .
+. @ . . *
+. . . . .
+. . . . .</pre><br><a href="#n1p" accesskey="4">4 Left</a><a href="#n1q" accesskey="6">6 Right</a><a href="#n1r" accesskey="8">8 Down</a></div>
+<div class="s" id="n5n">Food 2/4<br><pre>. . o o o
+. . o . @
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#n1s" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a><a href="4.html#ne6" accesskey="8">8 Down</a></div>
+<div class="s" id="n5o">Food 2/4<br><pre>. . o o .
+. . o o @
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#n1v" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="4.html#ne8" accesskey="8">8 Down</a></div>
+<div class="s" id="n5p">Food 2/4<br><pre>. . o o .
+. . o o .
+. . . @ *
+. . . . .
+. . . . .</pre><br><a href="#n1w" accesskey="4">4 Left</a><a href="4.html#nea" accesskey="6">6 Right</a><a href="#n1x" accesskey="8">8 Down</a></div>
+<div class="s" id="n5q">Food 2/4<br><pre>o o . . .
+@ o o . .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a><a href="#n4e" accesskey="8">8 Down</a></div>
+<div class="s" id="n5r">Food 2/4<br><pre>. o o @ .
+. o o . .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n4f" accesskey="6">6 Right</a><a href="#n4g" accesskey="8">8 Down</a></div>
+<div class="s" id="n5s">Food 2/4<br><pre>o @ . . .
+o o o . .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n4j" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n5t">Food 2/4<br><pre>. . . . .
+o o o . .
+o @ . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n4k" accesskey="6">6 Right</a><a href="#n4l" accesskey="8">8 Down</a></div>
+<div class="s" id="n5u">Food 2/4<br><pre>. . . . .
+o o o . .
+o . . . *
+@ . . . .
+. . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#n4m" accesskey="6">6 Right</a><a href="#n4n" accesskey="8">8 Down</a></div>
+<div class="s" id="n5v">Food 2/4<br><pre>. . . . .
+@ o o . .
+o o . . *
+. . . . .
+. . . . .</pre><br><a href="#n53" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a></div>
+<div class="s" id="n5w">Food 2/4<br><pre>. . . . .
+. o o . .
+o o . . *
+@ . . . .
+. . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#n54" accesskey="6">6 Right</a><a href="#n55" accesskey="8">8 Down</a></div>
+<div class="s" id="n5x">Food 2/4<br><pre>. . . . .
+. o o . .
+. o o @ *
+. . . . .
+. . . . .</pre><br><a href="#n58" accesskey="2">2 Up</a><a href="4.html#neo" accesskey="6">6 Right</a><a href="#n59" accesskey="8">8 Down</a></div>
+<div class="s" id="n5y">Food 2/4<br><pre>. . . . .
+. o o . .
+. o o . *
+. . @ . .
+. . . . .</pre><br><a href="#n5a" accesskey="4">4 Left</a><a href="#n5b" accesskey="6">6 Right</a><a href="#n5c" accesskey="8">8 Down</a></div>
+<div class="s" id="n5z">Food 2/4<br><pre>. . . . .
+. o o . .
+. o . . *
+@ o . . .
+. . . . .</pre><br><a href="#n5d" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n5e" accesskey="8">8 Down</a></div>
+<div class="s" id="n60">Food 2/4<br><pre>. . . . .
+. o o . .
+. o . . *
+. o @ . .
+. . . . .</pre><br><a href="#n5f" accesskey="2">2 Up</a><a href="#n5g" accesskey="6">6 Right</a><a href="#n5h" accesskey="8">8 Down</a></div>
+<div class="s" id="n61">Food 2/4<br><pre>. . . . .
+. o o . .
+. o . . *
+. o . . .
+. @ . . .</pre><br><a href="#n5i" accesskey="4">4 Left</a><a href="#n5j" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n62">Food 2/4<br><pre>. @ o o .
+. . o o .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n6u" accesskey="4">4 Left</a><a href="#n6v" accesskey="8">8 Down</a></div>
+<div class="s" id="n63">Food 2/4<br><pre>. . . o o
+. . o o @
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a><a href="4.html#nf2" accesskey="8">8 Down</a></div>
+<div class="s" id="n64">Food 2/4<br><pre>. . . @ o
+. . o o o
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n7f" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n65">Food 2/4<br><pre>. . . . .
+. . o o .
+. @ o o *
+. . . . .
+. . . . .</pre><br><a href="#n7j" accesskey="2">2 Up</a><a href="#n7k" accesskey="4">4 Left</a><a href="#n7l" accesskey="8">8 Down</a></div>
+<div class="s" id="n66">Food 2/4<br><pre>. . . . .
+. . o o .
+. . o o *
+. . @ . .
+. . . . .</pre><br><a href="#n7m" accesskey="4">4 Left</a><a href="#n7n" accesskey="6">6 Right</a><a href="#n7o" accesskey="8">8 Down</a></div>
+<div class="s" id="n67">Food 2/4<br><pre>. . . . .
+. . o o .
+. . . o *
+. . @ o .
+. . . . .</pre><br><a href="#n7q" accesskey="2">2 Up</a><a href="#n7r" accesskey="4">4 Left</a><a href="#n7s" accesskey="8">8 Down</a></div>
+<div class="s" id="n68">Food 2/4<br><pre>. . . . .
+. . o o .
+. . . o *
+. . . o @
+. . . . .</pre><br><a href="4.html#nfg" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="#n7t" accesskey="8">8 Down</a></div>
+<div class="s" id="n69">Food 2/4<br><pre>. . . . .
+. . o o .
+. . . o *
+. . . o .
+. . . @ .</pre><br><a href="#n7u" accesskey="4">4 Left</a><a href="#n7v" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n6a">Food 2/4<br><pre>. @ . . .
+. o o . .
+. o o . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#nb7" accesskey="4">4 Left</a><a href="#nb8" accesskey="6">6 Right</a></div>
+<div class="s" id="n6b">Food 2/4<br><pre>. . . . .
+@ o o . .
+. o o . *
+. . . . .
+. . . . .</pre><br><a href="#nb9" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#nba" accesskey="8">8 Down</a></div>
+<div class="s" id="n6c">Food 2/4<br><pre>. . . . .
+@ . o . .
+o o o . *
+. . . . .
+. . . . .</pre><br><a href="#nbd" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#nbe" accesskey="6">6 Right</a></div>
+<div class="s" id="n6d">Food 2/4<br><pre>. . . . .
+. . o . .
+o o o . *
+@ . . . .
+. . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#nbf" accesskey="6">6 Right</a><a href="#nbg" accesskey="8">8 Down</a></div>
+<div class="s" id="n6e">Food 2/4<br><pre>. . . . .
+. . o . .
+. o o . *
+@ o . . .
+. . . . .</pre><br><a href="#nbh" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#nbi" accesskey="8">8 Down</a></div>
+<div class="s" id="n6f">Food 2/4<br><pre>. . . . .
+. . o . .
+. o o . *
+. o @ . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#nbj" accesskey="6">6 Right</a><a href="#nbk" accesskey="8">8 Down</a></div>
+<div class="s" id="n6g">Food 2/4<br><pre>. . . . .
+. . o . .
+. o o . *
+. o . . .
+. @ . . .</pre><br><a href="#nbl" accesskey="4">4 Left</a><a href="#nbm" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n6h">Food 2/4<br><pre>. . . @ .
+. . o o .
+. . o o *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#nbn" accesskey="4">4 Left</a><a href="#nbo" accesskey="6">6 Right</a></div>
+<div class="s" id="n6i">Food 2/4<br><pre>. . . . .
+. . o o @
+. . o o *
+. . . . .
+. . . . .</pre><br><a href="#nbr" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="4.html#ng1" accesskey="8">8 Down</a></div>
+<div class="s" id="n6j">Food 2/4<br><pre>. . . . .
+. . o . .
+. . o o *
+. . @ o .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#nbt" accesskey="4">4 Left</a><a href="#nbu" accesskey="8">8 Down</a></div>
+<div class="s" id="n6k">Food 2/4<br><pre>. . . . .
+. . o . .
+. . o o *
+. . . o @
+. . . . .</pre><br><a href="4.html#ng6" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="#nbv" accesskey="8">8 Down</a></div>
+<div class="s" id="n6l">Food 2/4<br><pre>. . . . .
+. . o . .
+. . o o *
+. . . o .
+. . . @ .</pre><br><a href="#nbw" accesskey="4">4 Left</a><a href="#nbx" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n6m">Food 2/4<br><pre>. . . . .
+. . o . .
+. @ o . *
+. o o . .
+. . . . .</pre><br><a href="#nby" accesskey="2">2 Up</a><a href="#nbz" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a></div>
+<div class="s" id="n6n">Food 2/4<br><pre>. . . . .
+. . o . .
+. . o . *
+@ o o . .
+. . . . .</pre><br><a href="#nc0" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#nc1" accesskey="8">8 Down</a></div>
+<div class="s" id="n6o">Food 2/4<br><pre>. . . . .
+. . o . .
+. . o . *
+. o o . .
+. @ . . .</pre><br><a href="#nc2" accesskey="4">4 Left</a><a href="#nc3" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n6p">Food 2/4<br><pre>. . . . .
+. . o . .
+. . o @ *
+. . o o .
+. . . . .</pre><br><a href="#nc4" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="4.html#ngh" accesskey="6">6 Right</a></div>
+<div class="s" id="n6q">Food 2/4<br><pre>. . . . .
+. . o . .
+. . o . *
+. . o o @
+. . . . .</pre><br><a href="4.html#ngi" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="#nc5" accesskey="8">8 Down</a></div>
+<div class="s" id="n6r">Food 2/4<br><pre>. . . . .
+. . o . .
+. . o . *
+. . o o .
+. . . @ .</pre><br><a href="#nc6" accesskey="4">4 Left</a><a href="#nc7" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n6s">Food 2/4<br><pre>. . . . .
+. . o . .
+. . o . *
+. . o . .
+. @ o . .</pre><br><a href="#nc8" accesskey="2">2 Up</a><a href="#nc9" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n6t">Food 2/4<br><pre>. . . . .
+. . o . .
+. . o . *
+. . o . .
+. . o @ .</pre><br><a href="#nca" accesskey="2">2 Up</a><a href="#ncb" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n6u">Food 2/4<br><pre>@ o o o .
+. . . o .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n2g" accesskey="8">8 Down</a></div>
+<div class="s" id="n6v">Food 2/4<br><pre>. o o o .
+. @ . o .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#n2h" accesskey="4">4 Left</a><a href="#n2i" accesskey="6">6 Right</a><a href="#n2j" accesskey="8">8 Down</a></div>
+<div class="s" id="n6w">Food 2/4<br><pre>. . o o .
+. @ o o .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#n2k" accesskey="2">2 Up</a><a href="#n2l" accesskey="4">4 Left</a><a href="#n2m" accesskey="8">8 Down</a></div>
+<div class="s" id="n6x">Food 2/4<br><pre>. . o o .
+. . o o .
+. . @ . *
+. . . . .
+. . . . .</pre><br><a href="#n2p" accesskey="4">4 Left</a><a href="#n2q" accesskey="6">6 Right</a><a href="#n2r" accesskey="8">8 Down</a></div>
+<div class="s" id="n6y">Food 2/4<br><pre>@ o o . .
+. . o o .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n5k" accesskey="8">8 Down</a></div>
+<div class="s" id="n6z">Food 2/4<br><pre>. o o . .
+. @ o o .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#n5l" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a><a href="#n5m" accesskey="8">8 Down</a></div>
+<div class="s" id="n70">Food 2/4<br><pre>. . o o @
+. . o o .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="#n5n" accesskey="8">8 Down</a></div>
+<div class="s" id="n71">Food 2/4<br><pre>@ o . . .
+. o o o .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n5q" accesskey="8">8 Down</a></div>
+<div class="s" id="n72">Food 2/4<br><pre>. o @ . .
+. o o o .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n5r" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n73">Food 2/4<br><pre>@ . . . .
+o o o o .
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n5s" accesskey="6">6 Right</a></div>
+<div class="s" id="n74">Food 2/4<br><pre>. . . . .
+o o o o .
+@ . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#n5t" accesskey="6">6 Right</a><a href="#n5u" accesskey="8">8 Down</a></div>
+<div class="s" id="n75">Food 2/4<br><pre>. . . . .
+. o o o .
+@ o . . *
+. . . . .
+. . . . .</pre><br><a href="#n5v" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n5w" accesskey="8">8 Down</a></div>
+<div class="s" id="n76">Food 2/4<br><pre>. . . . .
+. o o o .
+. o @ . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n5x" accesskey="6">6 Right</a><a href="#n5y" accesskey="8">8 Down</a></div>
+<div class="s" id="n77">Food 2/4<br><pre>. . . . .
+. o o o .
+. o . . *
+. @ . . .
+. . . . .</pre><br><a href="#n5z" accesskey="4">4 Left</a><a href="#n60" accesskey="6">6 Right</a><a href="#n61" accesskey="8">8 Down</a></div>
+<div class="s" id="n78">Food 2/4<br><pre>. . . . .
+. @ o o .
+. o o . *
+. . . . .
+. . . . .</pre><br><a href="#n6a" accesskey="2">2 Up</a><a href="#n6b" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a></div>
+<div class="s" id="n79">Food 2/4<br><pre>. . . . .
+. . o o .
+@ o o . *
+. . . . .
+. . . . .</pre><br><a href="#n6c" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n6d" accesskey="8">8 Down</a></div>
+<div class="s" id="n7a">Food 2/4<br><pre>. . . . .
+. . o o .
+. o o . *
+. @ . . .
+. . . . .</pre><br><a href="#n6e" accesskey="4">4 Left</a><a href="#n6f" accesskey="6">6 Right</a><a href="#n6g" accesskey="8">8 Down</a></div>
+<div class="s" id="n7b">Food 2/4<br><pre>. . . . .
+. . o o .
+. . o o *
+. . . @ .
+. . . . .</pre><br><a href="#n6j" accesskey="4">4 Left</a><a href="#n6k" accesskey="6">6 Right</a><a href="#n6l" accesskey="8">8 Down</a></div>
+<div class="s" id="n7c">Food 2/4<br><pre>. . . . .
+. . o o .
+. . o . *
+. @ o . .
+. . . . .</pre><br><a href="#n6m" accesskey="2">2 Up</a><a href="#n6n" accesskey="4">4 Left</a><a href="#n6o" accesskey="8">8 Down</a></div>
+<div class="s" id="n7d">Food 2/4<br><pre>. . . . .
+. . o o .
+. . o . *
+. . o @ .
+. . . . .</pre><br><a href="#n6p" accesskey="2">2 Up</a><a href="#n6q" accesskey="6">6 Right</a><a href="#n6r" accesskey="8">8 Down</a></div>
+<div class="s" id="n7e">Food 2/4<br><pre>. . . . .
+. . o o .
+. . o . *
+. . o . .
+. . @ . .</pre><br><a href="#n6s" accesskey="4">4 Left</a><a href="#n6t" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n7f">Food 2/4<br><pre>. . @ o o
+. . . o o
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n7w" accesskey="4">4 Left</a><a href="#n7x" accesskey="8">8 Down</a></div>
+<div class="s" id="n7g">Food 2/4<br><pre>. . . . .
+. . . o o
+. . . . o
+. . . . o
+* . . . @</pre><br><a href="#n8c" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n7h">Food 2/4<br><pre>. . @ . .
+. . o o .
+. . o o *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#ncn" accesskey="4">4 Left</a><a href="#nco" accesskey="6">6 Right</a></div>
+<div class="s" id="n7i">Food 2/4<br><pre>. . . . .
+. @ o o .
+. . o o *
+. . . . .
+. . . . .</pre><br><a href="#ncp" accesskey="2">2 Up</a><a href="#ncq" accesskey="4">4 Left</a><a href="#ncr" accesskey="8">8 Down</a></div>
+<div class="s" id="n7j">Food 2/4<br><pre>. . . . .
+. @ . o .
+. o o o *
+. . . . .
+. . . . .</pre><br><a href="#ncu" accesskey="2">2 Up</a><a href="#ncv" accesskey="4">4 Left</a><a href="#ncw" accesskey="6">6 Right</a></div>
+<div class="s" id="n7k">Food 2/4<br><pre>. . . . .
+. . . o .
+@ o o o *
+. . . . .
+. . . . .</pre><br><a href="#ncx" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#ncy" accesskey="8">8 Down</a></div>
+<div class="s" id="n7l">Food 2/4<br><pre>. . . . .
+. . . o .
+. o o o *
+. @ . . .
+. . . . .</pre><br><a href="#ncz" accesskey="4">4 Left</a><a href="#nd0" accesskey="6">6 Right</a><a href="#nd1" accesskey="8">8 Down</a></div>
+<div class="s" id="n7m">Food 2/4<br><pre>. . . . .
+. . . o .
+. . o o *
+. @ o . .
+. . . . .</pre><br><a href="#nd2" accesskey="2">2 Up</a><a href="#nd3" accesskey="4">4 Left</a><a href="#nd4" accesskey="8">8 Down</a></div>
+<div class="s" id="n7n">Food 2/4<br><pre>. . . . .
+. . . o .
+. . o o *
+. . o @ .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#nd5" accesskey="6">6 Right</a><a href="#nd6" accesskey="8">8 Down</a></div>
+<div class="s" id="n7o">Food 2/4<br><pre>. . . . .
+. . . o .
+. . o o *
+. . o . .
+. . @ . .</pre><br><a href="#nd7" accesskey="4">4 Left</a><a href="#nd8" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n7p">Food 2/4<br><pre>. . . . .
+. . . o .
+. . . o o
+. . . . o
+* . . . @</pre><br><a href="#nd9" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n7q">Food 2/4<br><pre>. . . . .
+. . . o .
+. . @ o *
+. . o o .
+. . . . .</pre><br><a href="#nda" accesskey="2">2 Up</a><a href="#ndb" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a></div>
+<div class="s" id="n7r">Food 2/4<br><pre>. . . . .
+. . . o .
+. . . o *
+. @ o o .
+. . . . .</pre><br><a href="#ndc" accesskey="2">2 Up</a><a href="#ndd" accesskey="4">4 Left</a><a href="#nde" accesskey="8">8 Down</a></div>
+<div class="s" id="n7s">Food 2/4<br><pre>. . . . .
+. . . o .
+. . . o *
+. . o o .
+. . @ . .</pre><br><a href="#ndf" accesskey="4">4 Left</a><a href="#ndg" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n7t">Food 2/4<br><pre>. . . . .
+. . . o .
+. . . o *
+. . . o o
+. . . . @</pre><br><a href="#ndh" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n7u">Food 2/4<br><pre>. . . . .
+. . . o .
+. . . o *
+. . . o .
+. . @ o .</pre><br><a href="#ndi" accesskey="2">2 Up</a><a href="#ndj" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n7v">Food 2/4<br><pre>. . . . .
+. . . o .
+. . . o *
+. . . o .
+. . . o @</pre><br><a href="#ndk" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n7w">Food 2/4<br><pre>. @ o o o
+. . . . o
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n36" accesskey="4">4 Left</a><a href="#n37" accesskey="8">8 Down</a></div>
+<div class="s" id="n7x">Food 2/4<br><pre>. . o o o
+. . @ . o
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#n38" accesskey="4">4 Left</a><a href="#n39" accesskey="6">6 Right</a><a href="#n3a" accesskey="8">8 Down</a></div>
+<div class="s" id="n7y">Food 2/4<br><pre>. @ o . .
+. . o o o
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n6y" accesskey="4">4 Left</a><a href="#n6z" accesskey="8">8 Down</a></div>
+<div class="s" id="n7z">Food 2/4<br><pre>. . o @ .
+. . o o o
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n70" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n80">Food 2/4<br><pre>. @ . . .
+. o o o o
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n71" accesskey="4">4 Left</a><a href="#n72" accesskey="6">6 Right</a></div>
+<div class="s" id="n81">Food 2/4<br><pre>. . . . .
+@ o o o o
+. . . . *
+. . . . .
+. . . . .</pre><br><a href="#n73" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n74" accesskey="8">8 Down</a></div>
+<div class="s" id="n82">Food 2/4<br><pre>. . . . .
+. o o o o
+. @ . . *
+. . . . .
+. . . . .</pre><br><a href="#n75" accesskey="4">4 Left</a><a href="#n76" accesskey="6">6 Right</a><a href="#n77" accesskey="8">8 Down</a></div>
+<div class="s" id="n83">Food 2/4<br><pre>. . . . .
+. . o o o
+. @ o . *
+. . . . .
+. . . . .</pre><br><a href="#n78" accesskey="2">2 Up</a><a href="#n79" accesskey="4">4 Left</a><a href="#n7a" accesskey="8">8 Down</a></div>
+<div class="s" id="n84">Food 2/4<br><pre>. . . . .
+. . o o o
+. . o @ *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="4.html#nk0" accesskey="6">6 Right</a><a href="#n7b" accesskey="8">8 Down</a></div>
+<div class="s" id="n85">Food 2/4<br><pre>. . . . .
+. . o o o
+. . o . *
+. . @ . .
+. . . . .</pre><br><a href="#n7c" accesskey="4">4 Left</a><a href="#n7d" accesskey="6">6 Right</a><a href="#n7e" accesskey="8">8 Down</a></div>
+<div class="s" id="n86">Food 2/4<br><pre>. . . . .
+. . @ o o
+. . o o *
+. . . . .
+. . . . .</pre><br><a href="#n7h" accesskey="2">2 Up</a><a href="#n7i" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a></div>
+<div class="s" id="n87">Food 2/4<br><pre>. . . . .
+. . . o o
+. @ o o *
+. . . . .
+. . . . .</pre><br><a href="#n7j" accesskey="2">2 Up</a><a href="#n7k" accesskey="4">4 Left</a><a href="#n7l" accesskey="8">8 Down</a></div>
+<div class="s" id="n88">Food 2/4<br><pre>. . . . .
+. . . o o
+. . o o *
+. . @ . .
+. . . . .</pre><br><a href="#n7m" accesskey="4">4 Left</a><a href="#n7n" accesskey="6">6 Right</a><a href="#n7o" accesskey="8">8 Down</a></div>
+<div class="s" id="n89">Food 2/4<br><pre>. . . . .
+. . . o o
+. . . o *
+. . @ o .
+. . . . .</pre><br><a href="#n7q" accesskey="2">2 Up</a><a href="#n7r" accesskey="4">4 Left</a><a href="#n7s" accesskey="8">8 Down</a></div>
+<div class="s" id="n8a">Food 2/4<br><pre>. . . . .
+. . . o o
+. . . o *
+. . . o @
+. . . . .</pre><br><a href="4.html#nkg" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="#n7t" accesskey="8">8 Down</a></div>
+<div class="s" id="n8b">Food 2/4<br><pre>. . . . .
+. . . o o
+. . . o *
+. . . o .
+. . . @ .</pre><br><a href="#n7u" accesskey="4">4 Left</a><a href="#n7v" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n8c">Food 2/4<br><pre>. . . . .
+. . . . o
+. . . . o
+. . . . o
+* . . @ o</pre><br><a href="#ndo" accesskey="2">2 Up</a><a href="#ndp" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n8d">Food 2/4<br><pre>o o @ . .
+o . . . .
+o . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n3h" accesskey="6">6 Right</a><a href="#n3i" accesskey="8">8 Down</a></div>
+<div class="s" id="n8e">Food 2/4<br><pre>o o . . .
+o @ . . .
+o . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#n3j" accesskey="6">6 Right</a><a href="#n3k" accesskey="8">8 Down</a></div>
+<div class="s" id="n8f">Food 2/4<br><pre>@ o . . .
+o o . . .
+o . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n8g">Food 2/4<br><pre>. o @ . .
+o o . . .
+o . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n3l" accesskey="6">6 Right</a><a href="#n3m" accesskey="8">8 Down</a></div>
+<div class="s" id="n8h">Food 2/4<br><pre>. . @ . .
+o o o . .
+o . . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n3n" accesskey="4">4 Left</a><a href="#n3o" accesskey="6">6 Right</a></div>
+<div class="s" id="n8i">Food 2/4<br><pre>. . . . .
+o o o @ .
+o . . . *
+. . . . .
+. . . . .</pre><br><a href="#n3p" accesskey="2">2 Up</a><a href="#n3q" accesskey="6">6 Right</a><a href="#n3r" accesskey="8">8 Down</a></div>
+<div class="s" id="n8j">Food 2/4<br><pre>. . . . .
+o o o . .
+o . @ . *
+. . . . .
+. . . . .</pre><br><a href="#n3s" accesskey="4">4 Left</a><a href="#n3t" accesskey="6">6 Right</a><a href="#n3u" accesskey="8">8 Down</a></div>
+<div class="s" id="n8k">Food 2/4<br><pre>. . . . .
+o o . . .
+o o @ . *
+. . . . .
+. . . . .</pre><br><a href="#n3w" accesskey="2">2 Up</a><a href="#n3x" accesskey="6">6 Right</a><a href="#n3y" accesskey="8">8 Down</a></div>
+<div class="s" id="n8l">Food 2/4<br><pre>. . . . .
+o o . . .
+o o . . *
+. @ . . .
+. . . . .</pre><br><a href="#n3z" accesskey="4">4 Left</a><a href="#n40" accesskey="6">6 Right</a><a href="#n41" accesskey="8">8 Down</a></div>
+<div class="s" id="n8m">Food 2/4<br><pre>@ o . . .
+. o . . .
+o o . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n9f" accesskey="8">8 Down</a></div>
+<div class="s" id="n8n">Food 2/4<br><pre>. o @ . .
+. o . . .
+o o . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n9g" accesskey="6">6 Right</a><a href="#n9h" accesskey="8">8 Down</a></div>
+<div class="s" id="n8o">Food 2/4<br><pre>@ . . . .
+o o . . .
+o o . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n9i" accesskey="6">6 Right</a></div>
+<div class="s" id="n8p">Food 2/4<br><pre>. . @ . .
+. o o . .
+o o . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n9k" accesskey="4">4 Left</a><a href="#n9l" accesskey="6">6 Right</a></div>
+<div class="s" id="n8q">Food 2/4<br><pre>. . . . .
+. o o @ .
+o o . . *
+. . . . .
+. . . . .</pre><br><a href="#n9m" accesskey="2">2 Up</a><a href="#n9n" accesskey="6">6 Right</a><a href="#n9o" accesskey="8">8 Down</a></div>
+<div class="s" id="n8r">Food 2/4<br><pre>. . . . .
+. o o . .
+o o @ . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#n9p" accesskey="6">6 Right</a><a href="#n9q" accesskey="8">8 Down</a></div>
+<div class="s" id="n8s">Food 2/4<br><pre>. . @ . .
+. . o . .
+o o o . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n9x" accesskey="4">4 Left</a><a href="#n9y" accesskey="6">6 Right</a></div>
+<div class="s" id="n8t">Food 2/4<br><pre>. . . . .
+. @ o . .
+o o o . *
+. . . . .
+. . . . .</pre><br><a href="#n9z" accesskey="2">2 Up</a><a href="#na0" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n8u">Food 2/4<br><pre>. . . . .
+. . o @ .
+o o o . *
+. . . . .
+. . . . .</pre><br><a href="#na1" accesskey="2">2 Up</a><a href="#na2" accesskey="6">6 Right</a><a href="#na3" accesskey="8">8 Down</a></div>
+<div class="s" id="n8v">Food 2/4<br><pre>. . . . .
+. . . @ .
+o o o o *
+. . . . .
+. . . . .</pre><br><a href="#na4" accesskey="2">2 Up</a><a href="#na5" accesskey="4">4 Left</a><a href="#na6" accesskey="6">6 Right</a></div>
+<div class="s" id="n8w">Food 2/4<br><pre>. . . . .
+. . . . .
+o o o o *
+. . . @ .
+. . . . .</pre><br><a href="#na7" accesskey="4">4 Left</a><a href="#na8" accesskey="6">6 Right</a><a href="#na9" accesskey="8">8 Down</a></div>
+<div class="s" id="n8x">Food 2/4<br><pre>. . . . .
+. . . . .
+o o o . *
+. @ o . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#naa" accesskey="4">4 Left</a><a href="#nab" accesskey="8">8 Down</a></div>
+<div class="s" id="n8y">Food 2/4<br><pre>. . . . .
+. . . . .
+o o o . *
+. . o @ .
+. . . . .</pre><br><a href="#nac" accesskey="2">2 Up</a><a href="#nad" accesskey="6">6 Right</a><a href="#nae" accesskey="8">8 Down</a></div>
+<div class="s" id="n8z">Food 2/4<br><pre>. . . . .
+. . . . .
+o o o . *
+. . o . .
+. . @ . .</pre><br><a href="#naf" accesskey="4">4 Left</a><a href="#nag" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n90">Food 2/4<br><pre>. . . . .
+. . . . .
+o o . . *
+o o . . .
+@ . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#nai" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n91">Food 2/4<br><pre>. . . . .
+. . . . .
+o o @ . *
+. o o . .
+. . . . .</pre><br><a href="#naj" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#nak" accesskey="6">6 Right</a></div>
+<div class="s" id="n92">Food 2/4<br><pre>. . . . .
+. . . . .
+o o . . *
+. o o @ .
+. . . . .</pre><br><a href="#nal" accesskey="2">2 Up</a><a href="#nam" accesskey="6">6 Right</a><a href="#nan" accesskey="8">8 Down</a></div>
+<div class="s" id="n93">Food 2/4<br><pre>. . . . .
+. . . . .
+o o . . *
+. o o . .
+. . @ . .</pre><br><a href="#nao" accesskey="4">4 Left</a><a href="#nap" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n94">Food 2/4<br><pre>. . . . .
+. . . . .
+o o . . *
+. o . . .
+@ o . . .</pre><br><a href="#naq" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n95">Food 2/4<br><pre>. . . . .
+. . . . .
+o o . . *
+. o . . .
+. o @ . .</pre><br><a href="#nar" accesskey="2">2 Up</a><a href="#nas" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n96">Food 2/4<br><pre>. . . . .
+. @ . . .
+o o . . *
+o o . . .
+. . . . .</pre><br><a href="#ne2" accesskey="2">2 Up</a><a href="#ne3" accesskey="4">4 Left</a><a href="#ne4" accesskey="6">6 Right</a></div>
+<div class="s" id="n97">Food 2/4<br><pre>. . . . .
+. . . . .
+o o @ . *
+o o . . .
+. . . . .</pre><br><a href="#ne6" accesskey="2">2 Up</a><a href="#ne7" accesskey="6">6 Right</a><a href="#ne8" accesskey="8">8 Down</a></div>
+<div class="s" id="n98">Food 2/4<br><pre>. . . . .
+. . . . .
+o . @ . *
+o o o . .
+. . . . .</pre><br><a href="#ne9" accesskey="2">2 Up</a><a href="#nea" accesskey="4">4 Left</a><a href="#neb" accesskey="6">6 Right</a></div>
+<div class="s" id="n99">Food 2/4<br><pre>. . . . .
+. . . . .
+o . . . *
+o o o @ .
+. . . . .</pre><br><a href="#nec" accesskey="2">2 Up</a><a href="#ned" accesskey="6">6 Right</a><a href="#nee" accesskey="8">8 Down</a></div>
+<div class="s" id="n9a">Food 2/4<br><pre>. . . . .
+. . . . .
+o . . . *
+o o o . .
+. . @ . .</pre><br><a href="#nef" accesskey="4">4 Left</a><a href="#neg" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n9b">Food 2/4<br><pre>. . . . .
+. . . . .
+o . . . *
+o o . . .
+@ o . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n9c">Food 2/4<br><pre>. . . . .
+. . . . .
+o . . . *
+o o . . .
+. o @ . .</pre><br><a href="#neh" accesskey="2">2 Up</a><a href="#nei" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n9d">Food 2/4<br><pre>. . . . .
+. . . . .
+o . . . *
+o @ . . .
+o o . . .</pre><br><a href="#nej" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#nek" accesskey="6">6 Right</a></div>
+<div class="s" id="n9e">Food 2/4<br><pre>. . . . .
+. . . . .
+o . . . *
+o . . . .
+o o @ . .</pre><br><a href="#nel" accesskey="2">2 Up</a><a href="#nem" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n9f">Food 2/4<br><pre>o o . . .
+@ o . . .
+. o . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a><a href="#n4e" accesskey="8">8 Down</a></div>
+<div class="s" id="n9g">Food 2/4<br><pre>. o o @ .
+. o . . .
+. o . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n4f" accesskey="6">6 Right</a><a href="#n4g" accesskey="8">8 Down</a></div>
+<div class="s" id="n9h">Food 2/4<br><pre>. o o . .
+. o @ . .
+. o . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#n4h" accesskey="6">6 Right</a><a href="#n4i" accesskey="8">8 Down</a></div>
+<div class="s" id="n9i">Food 2/4<br><pre>o @ . . .
+o o . . .
+. o . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n4j" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n9j">Food 2/4<br><pre>. . . . .
+o o . . .
+o o . . *
+@ . . . .
+. . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#n4m" accesskey="6">6 Right</a><a href="#n4n" accesskey="8">8 Down</a></div>
+<div class="s" id="n9k">Food 2/4<br><pre>. @ o . .
+. o o . .
+. o . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n4o" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n9l">Food 2/4<br><pre>. . o @ .
+. o o . .
+. o . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n4p" accesskey="6">6 Right</a><a href="#n4q" accesskey="8">8 Down</a></div>
+<div class="s" id="n9m">Food 2/4<br><pre>. . . @ .
+. o o o .
+. o . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n4r" accesskey="4">4 Left</a><a href="#n4s" accesskey="6">6 Right</a></div>
+<div class="s" id="n9n">Food 2/4<br><pre>. . . . .
+. o o o @
+. o . . *
+. . . . .
+. . . . .</pre><br><a href="#n4t" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="4.html#no1" accesskey="8">8 Down</a></div>
+<div class="s" id="n9o">Food 2/4<br><pre>. . . . .
+. o o o .
+. o . @ *
+. . . . .
+. . . . .</pre><br><a href="#n4u" accesskey="4">4 Left</a><a href="4.html#no3" accesskey="6">6 Right</a><a href="#n4v" accesskey="8">8 Down</a></div>
+<div class="s" id="n9p">Food 2/4<br><pre>. . . . .
+. o o . .
+. o o @ *
+. . . . .
+. . . . .</pre><br><a href="#n4y" accesskey="2">2 Up</a><a href="4.html#no6" accesskey="6">6 Right</a><a href="#n4z" accesskey="8">8 Down</a></div>
+<div class="s" id="n9q">Food 2/4<br><pre>. . . . .
+. o o . .
+. o o . *
+. . @ . .
+. . . . .</pre><br><a href="#n50" accesskey="4">4 Left</a><a href="#n51" accesskey="6">6 Right</a><a href="#n52" accesskey="8">8 Down</a></div>
+<div class="s" id="n9r">Food 2/4<br><pre>o @ . . .
+o . . . .
+o o . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n8d" accesskey="6">6 Right</a><a href="#n8e" accesskey="8">8 Down</a></div>
+<div class="s" id="n9s">Food 2/4<br><pre>. @ . . .
+o o . . .
+o o . . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n8f" accesskey="4">4 Left</a><a href="#n8g" accesskey="6">6 Right</a></div>
+<div class="s" id="n9t">Food 2/4<br><pre>. . . . .
+o o @ . .
+o o . . *
+. . . . .
+. . . . .</pre><br><a href="#n8h" accesskey="2">2 Up</a><a href="#n8i" accesskey="6">6 Right</a><a href="#n8j" accesskey="8">8 Down</a></div>
+<div class="s" id="n9u">Food 2/4<br><pre>. . . . .
+. . . . .
+o o . . *
+o o @ . .
+. . . . .</pre><br><a href="#n98" accesskey="2">2 Up</a><a href="#n99" accesskey="6">6 Right</a><a href="#n9a" accesskey="8">8 Down</a></div>
+<div class="s" id="n9v">Food 2/4<br><pre>. . . . .
+. . . . .
+o o . . *
+o o . . .
+. @ . . .</pre><br><a href="#n9b" accesskey="4">4 Left</a><a href="#n9c" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n9w">Food 2/4<br><pre>. . . . .
+. . . . .
+o o . . *
+o . . . .
+o @ . . .</pre><br><a href="#n9d" accesskey="2">2 Up</a><a href="#n9e" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="n9x">Food 2/4<br><pre>. @ o . .
+. . o . .
+. o o . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#nat" accesskey="4">4 Left</a><a href="#nau" accesskey="8">8 Down</a></div>
+<div class="s" id="n9y">Food 2/4<br><pre>. . o @ .
+. . o . .
+. o o . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#nav" accesskey="6">6 Right</a><a href="#naw" accesskey="8">8 Down</a></div>
+<div class="s" id="n9z">Food 2/4<br><pre>. @ . . .
+. o o . .
+. o o . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#nax" accesskey="4">4 Left</a><a href="#nay" accesskey="6">6 Right</a></div>
+<div class="s" id="na0">Food 2/4<br><pre>. . . . .
+@ o o . .
+. o o . *
+. . . . .
+. . . . .</pre><br><a href="#naz" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#nb0" accesskey="8">8 Down</a></div>
+<div class="s" id="na1">Food 2/4<br><pre>. . . @ .
+. . o o .
+. o o . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#nb3" accesskey="4">4 Left</a><a href="#nb4" accesskey="6">6 Right</a></div>
+<div class="s" id="na2">Food 2/4<br><pre>. . . . .
+. . o o @
+. o o . *
+. . . . .
+. . . . .</pre><br><a href="#nb5" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="4.html#np0" accesskey="8">8 Down</a></div>
+<div class="s" id="na3">Food 2/4<br><pre>. . . . .
+. . o o .
+. o o @ *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="4.html#np1" accesskey="6">6 Right</a><a href="#nb6" accesskey="8">8 Down</a></div>
+<div class="s" id="na4">Food 2/4<br><pre>. . . @ .
+. . . o .
+. o o o *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#nbn" accesskey="4">4 Left</a><a href="#nbo" accesskey="6">6 Right</a></div>
+<div class="s" id="na5">Food 2/4<br><pre>. . . . .
+. . @ o .
+. o o o *
+. . . . .
+. . . . .</pre><br><a href="#nbp" accesskey="2">2 Up</a><a href="#nbq" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="na6">Food 2/4<br><pre>. . . . .
+. . . o @
+. o o o *
+. . . . .
+. . . . .</pre><br><a href="#nbr" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="4.html#np8" accesskey="8">8 Down</a></div>
+<div class="s" id="na7">Food 2/4<br><pre>. . . . .
+. . . . .
+. o o o *
+. . @ o .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#nbt" accesskey="4">4 Left</a><a href="#nbu" accesskey="8">8 Down</a></div>
+<div class="s" id="na8">Food 2/4<br><pre>. . . . .
+. . . . .
+. o o o *
+. . . o @
+. . . . .</pre><br><a href="4.html#npd" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="#nbv" accesskey="8">8 Down</a></div>
+<div class="s" id="na9">Food 2/4<br><pre>. . . . .
+. . . . .
+. o o o *
+. . . o .
+. . . @ .</pre><br><a href="#nbw" accesskey="4">4 Left</a><a href="#nbx" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="naa">Food 2/4<br><pre>. . . . .
+. . . . .
+. o o . *
+@ o o . .
+. . . . .</pre><br><a href="#nc0" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#nc1" accesskey="8">8 Down</a></div>
+<div class="s" id="nab">Food 2/4<br><pre>. . . . .
+. . . . .
+. o o . *
+. o o . .
+. @ . . .</pre><br><a href="#nc2" accesskey="4">4 Left</a><a href="#nc3" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nac">Food 2/4<br><pre>. . . . .
+. . . . .
+. o o @ *
+. . o o .
+. . . . .</pre><br><a href="#nc4" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="4.html#npm" accesskey="6">6 Right</a></div>
+<div class="s" id="nad">Food 2/4<br><pre>. . . . .
+. . . . .
+. o o . *
+. . o o @
+. . . . .</pre><br><a href="4.html#npn" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="#nc5" accesskey="8">8 Down</a></div>
+<div class="s" id="nae">Food 2/4<br><pre>. . . . .
+. . . . .
+. o o . *
+. . o o .
+. . . @ .</pre><br><a href="#nc6" accesskey="4">4 Left</a><a href="#nc7" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="naf">Food 2/4<br><pre>. . . . .
+. . . . .
+. o o . *
+. . o . .
+. @ o . .</pre><br><a href="#nc8" accesskey="2">2 Up</a><a href="#nc9" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nag">Food 2/4<br><pre>. . . . .
+. . . . .
+. o o . *
+. . o . .
+. . o @ .</pre><br><a href="#nca" accesskey="2">2 Up</a><a href="#ncb" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nah">Food 2/4<br><pre>. . . . .
+@ . . . .
+o o . . *
+o o . . .
+. . . . .</pre><br><a href="#nf4" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#nf5" accesskey="6">6 Right</a></div>
+<div class="s" id="nai">Food 2/4<br><pre>. . . . .
+. . . . .
+. o . . *
+o o . . .
+o @ . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#nf8" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="naj">Food 2/4<br><pre>. . . . .
+. . @ . .
+. o o . *
+. o o . .
+. . . . .</pre><br><a href="#nf9" accesskey="2">2 Up</a><a href="#nfa" accesskey="4">4 Left</a><a href="#nfb" accesskey="6">6 Right</a></div>
+<div class="s" id="nak">Food 2/4<br><pre>. . . . .
+. . . . .
+. o o @ *
+. o o . .
+. . . . .</pre><br><a href="#nfe" accesskey="2">2 Up</a><a href="4.html#nq2" accesskey="6">6 Right</a><a href="#nff" accesskey="8">8 Down</a></div>
+<div class="s" id="nal">Food 2/4<br><pre>. . . . .
+. . . . .
+. o . @ *
+. o o o .
+. . . . .</pre><br><a href="#nfg" accesskey="2">2 Up</a><a href="#nfh" accesskey="4">4 Left</a><a href="4.html#nq6" accesskey="6">6 Right</a></div>
+<div class="s" id="nam">Food 2/4<br><pre>. . . . .
+. . . . .
+. o . . *
+. o o o @
+. . . . .</pre><br><a href="4.html#nq7" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="#nfi" accesskey="8">8 Down</a></div>
+<div class="s" id="nan">Food 2/4<br><pre>. . . . .
+. . . . .
+. o . . *
+. o o o .
+. . . @ .</pre><br><a href="#nfj" accesskey="4">4 Left</a><a href="#nfk" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nao">Food 2/4<br><pre>. . . . .
+. . . . .
+. o . . *
+. o o . .
+. @ o . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#nfl" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nap">Food 2/4<br><pre>. . . . .
+. . . . .
+. o . . *
+. o o . .
+. . o @ .</pre><br><a href="#nfm" accesskey="2">2 Up</a><a href="#nfn" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="naq">Food 2/4<br><pre>. . . . .
+. . . . .
+. o . . *
+@ o . . .
+o o . . .</pre><br><a href="#nfo" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a></div>
+<div class="s" id="nar">Food 2/4<br><pre>. . . . .
+. . . . .
+. o . . *
+. o @ . .
+. o o . .</pre><br><a href="#nfp" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#nfq" accesskey="6">6 Right</a></div>
+<div class="s" id="nas">Food 2/4<br><pre>. . . . .
+. . . . .
+. o . . *
+. o . . .
+. o o @ .</pre><br><a href="#nfr" accesskey="2">2 Up</a><a href="#nfs" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nat">Food 2/4<br><pre>@ o o . .
+. . o . .
+. . o . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n5k" accesskey="8">8 Down</a></div>
+<div class="s" id="nau">Food 2/4<br><pre>. o o . .
+. @ o . .
+. . o . *
+. . . . .
+. . . . .</pre><br><a href="#n5l" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a><a href="#n5m" accesskey="8">8 Down</a></div>
+<div class="s" id="nav">Food 2/4<br><pre>. . o o @
+. . o . .
+. . o . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="#n5n" accesskey="8">8 Down</a></div>
+<div class="s" id="naw">Food 2/4<br><pre>. . o o .
+. . o @ .
+. . o . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#n5o" accesskey="6">6 Right</a><a href="#n5p" accesskey="8">8 Down</a></div>
+<div class="s" id="nax">Food 2/4<br><pre>@ o . . .
+. o o . .
+. . o . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n5q" accesskey="8">8 Down</a></div>
+<div class="s" id="nay">Food 2/4<br><pre>. o @ . .
+. o o . .
+. . o . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n5r" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="naz">Food 2/4<br><pre>@ . . . .
+o o o . .
+. . o . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n5s" accesskey="6">6 Right</a></div>
+<div class="s" id="nb0">Food 2/4<br><pre>. . . . .
+o o o . .
+@ . o . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#n5t" accesskey="6">6 Right</a><a href="#n5u" accesskey="8">8 Down</a></div>
+<div class="s" id="nb1">Food 2/4<br><pre>. . . . .
+. o o . .
+@ o o . *
+. . . . .
+. . . . .</pre><br><a href="#n5v" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n5w" accesskey="8">8 Down</a></div>
+<div class="s" id="nb2">Food 2/4<br><pre>. . . . .
+. o o . .
+. o o . *
+. @ . . .
+. . . . .</pre><br><a href="#n5z" accesskey="4">4 Left</a><a href="#n60" accesskey="6">6 Right</a><a href="#n61" accesskey="8">8 Down</a></div>
+<div class="s" id="nb3">Food 2/4<br><pre>. . @ o .
+. . o o .
+. . o . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n62" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nb4">Food 2/4<br><pre>. . . o @
+. . o o .
+. . o . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="#n63" accesskey="8">8 Down</a></div>
+<div class="s" id="nb5">Food 2/4<br><pre>. . . . @
+. . o o o
+. . o . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n64" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a></div>
+<div class="s" id="nb6">Food 2/4<br><pre>. . . . .
+. . o o .
+. . o o *
+. . . @ .
+. . . . .</pre><br><a href="#n67" accesskey="4">4 Left</a><a href="#n68" accesskey="6">6 Right</a><a href="#n69" accesskey="8">8 Down</a></div>
+<div class="s" id="nb7">Food 2/4<br><pre>@ o . . .
+. o . . .
+. o o . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n9f" accesskey="8">8 Down</a></div>
+<div class="s" id="nb8">Food 2/4<br><pre>. o @ . .
+. o . . .
+. o o . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n9g" accesskey="6">6 Right</a><a href="#n9h" accesskey="8">8 Down</a></div>
+<div class="s" id="nb9">Food 2/4<br><pre>@ . . . .
+o o . . .
+. o o . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n9i" accesskey="6">6 Right</a></div>
+<div class="s" id="nba">Food 2/4<br><pre>. . . . .
+o o . . .
+@ o o . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a><a href="#n9j" accesskey="8">8 Down</a></div>
+<div class="s" id="nbb">Food 2/4<br><pre>. . @ . .
+. o o . .
+. o o . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n9k" accesskey="4">4 Left</a><a href="#n9l" accesskey="6">6 Right</a></div>
+<div class="s" id="nbc">Food 2/4<br><pre>. . . . .
+. o o @ .
+. o o . *
+. . . . .
+. . . . .</pre><br><a href="#n9m" accesskey="2">2 Up</a><a href="#n9n" accesskey="6">6 Right</a><a href="#n9o" accesskey="8">8 Down</a></div>
+<div class="s" id="nbd">Food 2/4<br><pre>@ . . . .
+o . . . .
+o o o . *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n9r" accesskey="6">6 Right</a></div>
+<div class="s" id="nbe">Food 2/4<br><pre>. . . . .
+o @ . . .
+o o o . *
+. . . . .
+. . . . .</pre><br><a href="#n9s" accesskey="2">2 Up</a><a href="#n9t" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nbf">Food 2/4<br><pre>. . . . .
+. . . . .
+o o o . *
+o @ . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n9u" accesskey="6">6 Right</a><a href="#n9v" accesskey="8">8 Down</a></div>
+<div class="s" id="nbg">Food 2/4<br><pre>. . . . .
+. . . . .
+o o o . *
+o . . . .
+@ . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#n9w" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nbh">Food 2/4<br><pre>. . . . .
+. . . . .
+@ o o . *
+o o . . .
+. . . . .</pre><br><a href="#nah" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a></div>
+<div class="s" id="nbi">Food 2/4<br><pre>. . . . .
+. . . . .
+. o o . *
+o o . . .
+@ . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#nai" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nbj">Food 2/4<br><pre>. . . . .
+. . . . .
+. o o . *
+. o o @ .
+. . . . .</pre><br><a href="#nal" accesskey="2">2 Up</a><a href="#nam" accesskey="6">6 Right</a><a href="#nan" accesskey="8">8 Down</a></div>
+<div class="s" id="nbk">Food 2/4<br><pre>. . . . .
+. . . . .
+. o o . *
+. o o . .
+. . @ . .</pre><br><a href="#nao" accesskey="4">4 Left</a><a href="#nap" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nbl">Food 2/4<br><pre>. . . . .
+. . . . .
+. o o . *
+. o . . .
+@ o . . .</pre><br><a href="#naq" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nbm">Food 2/4<br><pre>. . . . .
+. . . . .
+. o o . *
+. o . . .
+. o @ . .</pre><br><a href="#nar" accesskey="2">2 Up</a><a href="#nas" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nbn">Food 2/4<br><pre>. . @ o .
+. . . o .
+. . o o *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#ncc" accesskey="4">4 Left</a><a href="#ncd" accesskey="8">8 Down</a></div>
+<div class="s" id="nbo">Food 2/4<br><pre>. . . o @
+. . . o .
+. . o o *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="#nce" accesskey="8">8 Down</a></div>
+<div class="s" id="nbp">Food 2/4<br><pre>. . @ . .
+. . o o .
+. . o o *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#ncf" accesskey="4">4 Left</a><a href="#ncg" accesskey="6">6 Right</a></div>
+<div class="s" id="nbq">Food 2/4<br><pre>. . . . .
+. @ o o .
+. . o o *
+. . . . .
+. . . . .</pre><br><a href="#nch" accesskey="2">2 Up</a><a href="#nci" accesskey="4">4 Left</a><a href="#ncj" accesskey="8">8 Down</a></div>
+<div class="s" id="nbr">Food 2/4<br><pre>. . . . @
+. . . o o
+. . o o *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#ncm" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a></div>
+<div class="s" id="nbs">Food 2/4<br><pre>. . . . .
+. . . . .
+. . o o o
+. . . . o
+* . . . @</pre><br><a href="#nd9" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nbt">Food 2/4<br><pre>. . . . .
+. . . . .
+. . o o *
+. @ o o .
+. . . . .</pre><br><a href="#ndc" accesskey="2">2 Up</a><a href="#ndd" accesskey="4">4 Left</a><a href="#nde" accesskey="8">8 Down</a></div>
+<div class="s" id="nbu">Food 2/4<br><pre>. . . . .
+. . . . .
+. . o o *
+. . o o .
+. . @ . .</pre><br><a href="#ndf" accesskey="4">4 Left</a><a href="#ndg" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nbv">Food 2/4<br><pre>. . . . .
+. . . . .
+. . o o *
+. . . o o
+. . . . @</pre><br><a href="#ndh" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nbw">Food 2/4<br><pre>. . . . .
+. . . . .
+. . o o *
+. . . o .
+. . @ o .</pre><br><a href="#ndi" accesskey="2">2 Up</a><a href="#ndj" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nbx">Food 2/4<br><pre>. . . . .
+. . . . .
+. . o o *
+. . . o .
+. . . o @</pre><br><a href="#ndk" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nby">Food 2/4<br><pre>. . . . .
+. @ . . .
+. o o . *
+. o o . .
+. . . . .</pre><br><a href="#ngd" accesskey="2">2 Up</a><a href="#nge" accesskey="4">4 Left</a><a href="#ngf" accesskey="6">6 Right</a></div>
+<div class="s" id="nbz">Food 2/4<br><pre>. . . . .
+. . . . .
+@ o o . *
+. o o . .
+. . . . .</pre><br><a href="#ngg" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#ngh" accesskey="8">8 Down</a></div>
+<div class="s" id="nc0">Food 2/4<br><pre>. . . . .
+. . . . .
+@ . o . *
+o o o . .
+. . . . .</pre><br><a href="#ngk" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#ngl" accesskey="6">6 Right</a></div>
+<div class="s" id="nc1">Food 2/4<br><pre>. . . . .
+. . . . .
+. . o . *
+o o o . .
+@ . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#ngm" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nc2">Food 2/4<br><pre>. . . . .
+. . . . .
+. . o . *
+. o o . .
+@ o . . .</pre><br><a href="#ngn" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nc3">Food 2/4<br><pre>. . . . .
+. . . . .
+. . o . *
+. o o . .
+. o @ . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#ngo" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nc4">Food 2/4<br><pre>. . . . .
+. . . @ .
+. . o o *
+. . o o .
+. . . . .</pre><br><a href="#ngp" accesskey="2">2 Up</a><a href="#ngq" accesskey="4">4 Left</a><a href="#ngr" accesskey="6">6 Right</a></div>
+<div class="s" id="nc5">Food 2/4<br><pre>. . . . .
+. . . . .
+. . o . *
+. . o o o
+. . . . @</pre><br><a href="#ngu" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nc6">Food 2/4<br><pre>. . . . .
+. . . . .
+. . o . *
+. . o o .
+. . @ o .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#ngv" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nc7">Food 2/4<br><pre>. . . . .
+. . . . .
+. . o . *
+. . o o .
+. . . o @</pre><br><a href="#ngw" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nc8">Food 2/4<br><pre>. . . . .
+. . . . .
+. . o . *
+. @ o . .
+. o o . .</pre><br><a href="#ngx" accesskey="2">2 Up</a><a href="#ngy" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a></div>
+<div class="s" id="nc9">Food 2/4<br><pre>. . . . .
+. . . . .
+. . o . *
+. . o . .
+@ o o . .</pre><br><a href="#ngz" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nca">Food 2/4<br><pre>. . . . .
+. . . . .
+. . o . *
+. . o @ .
+. . o o .</pre><br><a href="#nh0" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#nh1" accesskey="6">6 Right</a></div>
+<div class="s" id="ncb">Food 2/4<br><pre>. . . . .
+. . . . .
+. . o . *
+. . o . .
+. . o o @</pre><br><a href="#nh2" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="ncc">Food 2/4<br><pre>. @ o o .
+. . . o .
+. . . o *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n6u" accesskey="4">4 Left</a><a href="#n6v" accesskey="8">8 Down</a></div>
+<div class="s" id="ncd">Food 2/4<br><pre>. . o o .
+. . @ o .
+. . . o *
+. . . . .
+. . . . .</pre><br><a href="#n6w" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a><a href="#n6x" accesskey="8">8 Down</a></div>
+<div class="s" id="nce">Food 2/4<br><pre>. . . o o
+. . . o @
+. . . o *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a><a href="4.html#ntf" accesskey="8">8 Down</a></div>
+<div class="s" id="ncf">Food 2/4<br><pre>. @ o . .
+. . o o .
+. . . o *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n6y" accesskey="4">4 Left</a><a href="#n6z" accesskey="8">8 Down</a></div>
+<div class="s" id="ncg">Food 2/4<br><pre>. . o @ .
+. . o o .
+. . . o *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n70" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nch">Food 2/4<br><pre>. @ . . .
+. o o o .
+. . . o *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n71" accesskey="4">4 Left</a><a href="#n72" accesskey="6">6 Right</a></div>
+<div class="s" id="nci">Food 2/4<br><pre>. . . . .
+@ o o o .
+. . . o *
+. . . . .
+. . . . .</pre><br><a href="#n73" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n74" accesskey="8">8 Down</a></div>
+<div class="s" id="ncj">Food 2/4<br><pre>. . . . .
+. o o o .
+. @ . o *
+. . . . .
+. . . . .</pre><br><a href="#n75" accesskey="4">4 Left</a><a href="#n76" accesskey="6">6 Right</a><a href="#n77" accesskey="8">8 Down</a></div>
+<div class="s" id="nck">Food 2/4<br><pre>. . . . .
+. . o o .
+. @ o o *
+. . . . .
+. . . . .</pre><br><a href="#n78" accesskey="2">2 Up</a><a href="#n79" accesskey="4">4 Left</a><a href="#n7a" accesskey="8">8 Down</a></div>
+<div class="s" id="ncl">Food 2/4<br><pre>. . . . .
+. . o o .
+. . o o *
+. . @ . .
+. . . . .</pre><br><a href="#n7c" accesskey="4">4 Left</a><a href="#n7d" accesskey="6">6 Right</a><a href="#n7e" accesskey="8">8 Down</a></div>
+<div class="s" id="ncm">Food 2/4<br><pre>. . . @ o
+. . . o o
+. . . o *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n7f" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="ncn">Food 2/4<br><pre>. @ o . .
+. . o . .
+. . o o *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#nat" accesskey="4">4 Left</a><a href="#nau" accesskey="8">8 Down</a></div>
+<div class="s" id="nco">Food 2/4<br><pre>. . o @ .
+. . o . .
+. . o o *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#nav" accesskey="6">6 Right</a><a href="#naw" accesskey="8">8 Down</a></div>
+<div class="s" id="ncp">Food 2/4<br><pre>. @ . . .
+. o o . .
+. . o o *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#nax" accesskey="4">4 Left</a><a href="#nay" accesskey="6">6 Right</a></div>
+<div class="s" id="ncq">Food 2/4<br><pre>. . . . .
+@ o o . .
+. . o o *
+. . . . .
+. . . . .</pre><br><a href="#naz" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#nb0" accesskey="8">8 Down</a></div>
+<div class="s" id="ncr">Food 2/4<br><pre>. . . . .
+. o o . .
+. @ o o *
+. . . . .
+. . . . .</pre><br><a href="#nb1" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a><a href="#nb2" accesskey="8">8 Down</a></div>
+<div class="s" id="ncs">Food 2/4<br><pre>. . . @ .
+. . o o .
+. . o o *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#nb3" accesskey="4">4 Left</a><a href="#nb4" accesskey="6">6 Right</a></div>
+<div class="s" id="nct">Food 2/4<br><pre>. . . . .
+. . o o @
+. . o o *
+. . . . .
+. . . . .</pre><br><a href="#nb5" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="4.html#nuc" accesskey="8">8 Down</a></div>
+<div class="s" id="ncu">Food 2/4<br><pre>. @ . . .
+. o . . .
+. o o o *
+. . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#nb7" accesskey="4">4 Left</a><a href="#nb8" accesskey="6">6 Right</a></div>
+<div class="s" id="ncv">Food 2/4<br><pre>. . . . .
+@ o . . .
+. o o o *
+. . . . .
+. . . . .</pre><br><a href="#nb9" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#nba" accesskey="8">8 Down</a></div>
+<div class="s" id="ncw">Food 2/4<br><pre>. . . . .
+. o @ . .
+. o o o *
+. . . . .
+. . . . .</pre><br><a href="#nbb" accesskey="2">2 Up</a><a href="#nbc" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="ncx">Food 2/4<br><pre>. . . . .
+@ . . . .
+o o o o *
+. . . . .
+. . . . .</pre><br><a href="#nbd" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#nbe" accesskey="6">6 Right</a></div>
+<div class="s" id="ncy">Food 2/4<br><pre>. . . . .
+. . . . .
+o o o o *
+@ . . . .
+. . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#nbf" accesskey="6">6 Right</a><a href="#nbg" accesskey="8">8 Down</a></div>
+<div class="s" id="ncz">Food 2/4<br><pre>. . . . .
+. . . . .
+. o o o *
+@ o . . .
+. . . . .</pre><br><a href="#nbh" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#nbi" accesskey="8">8 Down</a></div>
+<div class="s" id="nd0">Food 2/4<br><pre>. . . . .
+. . . . .
+. o o o *
+. o @ . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#nbj" accesskey="6">6 Right</a><a href="#nbk" accesskey="8">8 Down</a></div>
+<div class="s" id="nd1">Food 2/4<br><pre>. . . . .
+. . . . .
+. o o o *
+. o . . .
+. @ . . .</pre><br><a href="#nbl" accesskey="4">4 Left</a><a href="#nbm" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nd2">Food 2/4<br><pre>. . . . .
+. . . . .
+. @ o o *
+. o o . .
+. . . . .</pre><br><a href="#nby" accesskey="2">2 Up</a><a href="#nbz" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a></div>
+<div class="s" id="nd3">Food 2/4<br><pre>. . . . .
+. . . . .
+. . o o *
+@ o o . .
+. . . . .</pre><br><a href="#nc0" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#nc1" accesskey="8">8 Down</a></div>
+<div class="s" id="nd4">Food 2/4<br><pre>. . . . .
+. . . . .
+. . o o *
+. o o . .
+. @ . . .</pre><br><a href="#nc2" accesskey="4">4 Left</a><a href="#nc3" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nd5">Food 2/4<br><pre>. . . . .
+. . . . .
+. . o o *
+. . o o @
+. . . . .</pre><br><a href="4.html#nuz" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="#nc5" accesskey="8">8 Down</a></div>
+<div class="s" id="nd6">Food 2/4<br><pre>. . . . .
+. . . . .
+. . o o *
+. . o o .
+. . . @ .</pre><br><a href="#nc6" accesskey="4">4 Left</a><a href="#nc7" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nd7">Food 2/4<br><pre>. . . . .
+. . . . .
+. . o o *
+. . o . .
+. @ o . .</pre><br><a href="#nc8" accesskey="2">2 Up</a><a href="#nc9" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nd8">Food 2/4<br><pre>. . . . .
+. . . . .
+. . o o *
+. . o . .
+. . o @ .</pre><br><a href="#nca" accesskey="2">2 Up</a><a href="#ncb" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nd9">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . o o
+. . . . o
+* . . @ o</pre><br><a href="#ndo" accesskey="2">2 Up</a><a href="#ndp" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nda">Food 2/4<br><pre>. . . . .
+. . @ . .
+. . o o *
+. . o o .
+. . . . .</pre><br><a href="#nhi" accesskey="2">2 Up</a><a href="#nhj" accesskey="4">4 Left</a><a href="#nhk" accesskey="6">6 Right</a></div>
+<div class="s" id="ndb">Food 2/4<br><pre>. . . . .
+. . . . .
+. @ o o *
+. . o o .
+. . . . .</pre><br><a href="#nhl" accesskey="2">2 Up</a><a href="#nhm" accesskey="4">4 Left</a><a href="#nhn" accesskey="8">8 Down</a></div>
+<div class="s" id="ndc">Food 2/4<br><pre>. . . . .
+. . . . .
+. @ . o *
+. o o o .
+. . . . .</pre><br><a href="#nhp" accesskey="2">2 Up</a><a href="#nhq" accesskey="4">4 Left</a><a href="#nhr" accesskey="6">6 Right</a></div>
+<div class="s" id="ndd">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . o *
+@ o o o .
+. . . . .</pre><br><a href="#nhs" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#nht" accesskey="8">8 Down</a></div>
+<div class="s" id="nde">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . o *
+. o o o .
+. @ . . .</pre><br><a href="#nhu" accesskey="4">4 Left</a><a href="#nhv" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="ndf">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . o *
+. . o o .
+. @ o . .</pre><br><a href="#nhw" accesskey="2">2 Up</a><a href="#nhx" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="ndg">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . o *
+. . o o .
+. . o @ .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#nhy" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="ndh">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . o *
+. . . o o
+. . . @ o</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#nhz" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="ndi">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . o *
+. . @ o .
+. . o o .</pre><br><a href="#ni0" accesskey="2">2 Up</a><a href="#ni1" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a></div>
+<div class="s" id="ndj">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . o *
+. . . o .
+. @ o o .</pre><br><a href="#ni2" accesskey="2">2 Up</a><a href="#ni3" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="ndk">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . o *
+. . . o @
+. . . o o</pre><br><a href="4.html#nw8" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a></div>
+<div class="s" id="ndl">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . o o
+. . . o o
+* . . . @</pre><br><a href="#ndh" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="ndm">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . o o
+. . . o .
+* . . o @</pre><br><a href="#ndk" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="ndn">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . o
+. . . o o
+* . . o @</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="ndo">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . o
+. . . @ o
+* . . o o</pre><br><a href="#nii" accesskey="2">2 Up</a><a href="#nij" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a></div>
+<div class="s" id="ndp">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . o
+. . . . o
+* . @ o o</pre><br><a href="#nik" accesskey="2">2 Up</a><a href="#nil" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="ndq">Food 2/4<br><pre>o @ . . .
+o . . . .
+o . . . *
+o . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n8d" accesskey="6">6 Right</a><a href="#n8e" accesskey="8">8 Down</a></div>
+<div class="s" id="ndr">Food 2/4<br><pre>. @ . . .
+o o . . .
+o . . . *
+o . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n8f" accesskey="4">4 Left</a><a href="#n8g" accesskey="6">6 Right</a></div>
+<div class="s" id="nds">Food 2/4<br><pre>. . . . .
+o o @ . .
+o . . . *
+o . . . .
+. . . . .</pre><br><a href="#n8h" accesskey="2">2 Up</a><a href="#n8i" accesskey="6">6 Right</a><a href="#n8j" accesskey="8">8 Down</a></div>
+<div class="s" id="ndt">Food 2/4<br><pre>. . . . .
+o o . . .
+o @ . . *
+o . . . .
+. . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#n8k" accesskey="6">6 Right</a><a href="#n8l" accesskey="8">8 Down</a></div>
+<div class="s" id="ndu">Food 2/4<br><pre>. @ . . .
+. o . . .
+o o . . *
+o . . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n8m" accesskey="4">4 Left</a><a href="#n8n" accesskey="6">6 Right</a></div>
+<div class="s" id="ndv">Food 2/4<br><pre>. . . . .
+@ o . . .
+o o . . *
+o . . . .
+. . . . .</pre><br><a href="#n8o" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="ndw">Food 2/4<br><pre>. . . . .
+. o @ . .
+o o . . *
+o . . . .
+. . . . .</pre><br><a href="#n8p" accesskey="2">2 Up</a><a href="#n8q" accesskey="6">6 Right</a><a href="#n8r" accesskey="8">8 Down</a></div>
+<div class="s" id="ndx">Food 2/4<br><pre>. . . . .
+. . @ . .
+o o o . *
+o . . . .
+. . . . .</pre><br><a href="#n8s" accesskey="2">2 Up</a><a href="#n8t" accesskey="4">4 Left</a><a href="#n8u" accesskey="6">6 Right</a></div>
+<div class="s" id="ndy">Food 2/4<br><pre>. . . . .
+. . . . .
+o o o @ *
+o . . . .
+. . . . .</pre><br><a href="#n8v" accesskey="2">2 Up</a><a href="4.html#nz3" accesskey="6">6 Right</a><a href="#n8w" accesskey="8">8 Down</a></div>
+<div class="s" id="ndz">Food 2/4<br><pre>. . . . .
+. . . . .
+o o o . *
+o . @ . .
+. . . . .</pre><br><a href="#n8x" accesskey="4">4 Left</a><a href="#n8y" accesskey="6">6 Right</a><a href="#n8z" accesskey="8">8 Down</a></div>
+<div class="s" id="ne0">Food 2/4<br><pre>. . . . .
+. . . . .
+o o . . *
+o o @ . .
+. . . . .</pre><br><a href="#n91" accesskey="2">2 Up</a><a href="#n92" accesskey="6">6 Right</a><a href="#n93" accesskey="8">8 Down</a></div>
+<div class="s" id="ne1">Food 2/4<br><pre>. . . . .
+. . . . .
+o o . . *
+o o . . .
+. @ . . .</pre><br><a href="#n94" accesskey="4">4 Left</a><a href="#n95" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="ne2">Food 2/4<br><pre>. @ . . .
+. o . . .
+. o . . *
+o o . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#nen" accesskey="4">4 Left</a><a href="#neo" accesskey="6">6 Right</a></div>
+<div class="s" id="ne3">Food 2/4<br><pre>. . . . .
+@ o . . .
+. o . . *
+o o . . .
+. . . . .</pre><br><a href="#nep" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#neq" accesskey="8">8 Down</a></div>
+<div class="s" id="ne4">Food 2/4<br><pre>. . . . .
+. o @ . .
+. o . . *
+o o . . .
+. . . . .</pre><br><a href="#ner" accesskey="2">2 Up</a><a href="#nes" accesskey="6">6 Right</a><a href="#net" accesskey="8">8 Down</a></div>
+<div class="s" id="ne5">Food 2/4<br><pre>. . . . .
+@ . . . .
+o o . . *
+o o . . .
+. . . . .</pre><br><a href="#neu" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#nev" accesskey="6">6 Right</a></div>
+<div class="s" id="ne6">Food 2/4<br><pre>. . . . .
+. . @ . .
+. o o . *
+o o . . .
+. . . . .</pre><br><a href="#nex" accesskey="2">2 Up</a><a href="#ney" accesskey="4">4 Left</a><a href="#nez" accesskey="6">6 Right</a></div>
+<div class="s" id="ne7">Food 2/4<br><pre>. . . . .
+. . . . .
+. o o @ *
+o o . . .
+. . . . .</pre><br><a href="#nf0" accesskey="2">2 Up</a><a href="4.html#nzq" accesskey="6">6 Right</a><a href="#nf1" accesskey="8">8 Down</a></div>
+<div class="s" id="ne8">Food 2/4<br><pre>. . . . .
+. . . . .
+. o o . *
+o o @ . .
+. . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#nf2" accesskey="6">6 Right</a><a href="#nf3" accesskey="8">8 Down</a></div>
+<div class="s" id="ne9">Food 2/4<br><pre>. . . . .
+. . @ . .
+. . o . *
+o o o . .
+. . . . .</pre><br><a href="#nf9" accesskey="2">2 Up</a><a href="#nfa" accesskey="4">4 Left</a><a href="#nfb" accesskey="6">6 Right</a></div>
+<div class="s" id="nea">Food 2/4<br><pre>. . . . .
+. . . . .
+. @ o . *
+o o o . .
+. . . . .</pre><br><a href="#nfc" accesskey="2">2 Up</a><a href="#nfd" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="neb">Food 2/4<br><pre>. . . . .
+. . . . .
+. . o @ *
+o o o . .
+. . . . .</pre><br><a href="#nfe" accesskey="2">2 Up</a><a href="4.html#n100" accesskey="6">6 Right</a><a href="#nff" accesskey="8">8 Down</a></div>
+<div class="s" id="nec">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . @ *
+o o o o .
+. . . . .</pre><br><a href="#nfg" accesskey="2">2 Up</a><a href="#nfh" accesskey="4">4 Left</a><a href="4.html#n104" accesskey="6">6 Right</a></div>
+<div class="s" id="ned">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+o o o o @
+. . . . .</pre><br><a href="4.html#n105" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="#nfi" accesskey="8">8 Down</a></div>
+<div class="s" id="nee">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+o o o o .
+. . . @ .</pre><br><a href="#nfj" accesskey="4">4 Left</a><a href="#nfk" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nef">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+o o o . .
+. @ o . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#nfl" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="neg">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+o o o . .
+. . o @ .</pre><br><a href="#nfm" accesskey="2">2 Up</a><a href="#nfn" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="neh">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+o o @ . .
+. o o . .</pre><br><a href="#nfp" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#nfq" accesskey="6">6 Right</a></div>
+<div class="s" id="nei">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+o o . . .
+. o o @ .</pre><br><a href="#nfr" accesskey="2">2 Up</a><a href="#nfs" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nej">Food 2/4<br><pre>. . . . .
+. . . . .
+. @ . . *
+o o . . .
+o o . . .</pre><br><a href="#nix" accesskey="2">2 Up</a><a href="#niy" accesskey="4">4 Left</a><a href="#niz" accesskey="6">6 Right</a></div>
+<div class="s" id="nek">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+o o @ . .
+o o . . .</pre><br><a href="#nj0" accesskey="2">2 Up</a><a href="#nj1" accesskey="6">6 Right</a><a href="#nj2" accesskey="8">8 Down</a></div>
+<div class="s" id="nel">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+o . @ . .
+o o o . .</pre><br><a href="#nj3" accesskey="2">2 Up</a><a href="#nj4" accesskey="4">4 Left</a><a href="#nj5" accesskey="6">6 Right</a></div>
+<div class="s" id="nem">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+o . . . .
+o o o @ .</pre><br><a href="#nj6" accesskey="2">2 Up</a><a href="#nj7" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nen">Food 2/4<br><pre>@ o . . .
+. o . . .
+. o . . *
+. o . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n9f" accesskey="8">8 Down</a></div>
+<div class="s" id="neo">Food 2/4<br><pre>. o @ . .
+. o . . .
+. o . . *
+. o . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n9g" accesskey="6">6 Right</a><a href="#n9h" accesskey="8">8 Down</a></div>
+<div class="s" id="nep">Food 2/4<br><pre>@ . . . .
+o o . . .
+. o . . *
+. o . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n9i" accesskey="6">6 Right</a></div>
+<div class="s" id="neq">Food 2/4<br><pre>. . . . .
+o o . . .
+@ o . . *
+. o . . .
+. . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a><a href="#n9j" accesskey="8">8 Down</a></div>
+<div class="s" id="ner">Food 2/4<br><pre>. . @ . .
+. o o . .
+. o . . *
+. o . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n9k" accesskey="4">4 Left</a><a href="#n9l" accesskey="6">6 Right</a></div>
+<div class="s" id="nes">Food 2/4<br><pre>. . . . .
+. o o @ .
+. o . . *
+. o . . .
+. . . . .</pre><br><a href="#n9m" accesskey="2">2 Up</a><a href="#n9n" accesskey="6">6 Right</a><a href="#n9o" accesskey="8">8 Down</a></div>
+<div class="s" id="net">Food 2/4<br><pre>. . . . .
+. o o . .
+. o @ . *
+. o . . .
+. . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#n9p" accesskey="6">6 Right</a><a href="#n9q" accesskey="8">8 Down</a></div>
+<div class="s" id="neu">Food 2/4<br><pre>@ . . . .
+o . . . .
+o o . . *
+. o . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#n9r" accesskey="6">6 Right</a></div>
+<div class="s" id="nev">Food 2/4<br><pre>. . . . .
+o @ . . .
+o o . . *
+. o . . .
+. . . . .</pre><br><a href="#n9s" accesskey="2">2 Up</a><a href="#n9t" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="new">Food 2/4<br><pre>. . . . .
+. . . . .
+o o . . *
+o o . . .
+@ . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#n9w" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nex">Food 2/4<br><pre>. . @ . .
+. . o . .
+. o o . *
+. o . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#n9x" accesskey="4">4 Left</a><a href="#n9y" accesskey="6">6 Right</a></div>
+<div class="s" id="ney">Food 2/4<br><pre>. . . . .
+. @ o . .
+. o o . *
+. o . . .
+. . . . .</pre><br><a href="#n9z" accesskey="2">2 Up</a><a href="#na0" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nez">Food 2/4<br><pre>. . . . .
+. . o @ .
+. o o . *
+. o . . .
+. . . . .</pre><br><a href="#na1" accesskey="2">2 Up</a><a href="#na2" accesskey="6">6 Right</a><a href="#na3" accesskey="8">8 Down</a></div>
+<div class="s" id="nf0">Food 2/4<br><pre>. . . . .
+. . . @ .
+. o o o *
+. o . . .
+. . . . .</pre><br><a href="#na4" accesskey="2">2 Up</a><a href="#na5" accesskey="4">4 Left</a><a href="#na6" accesskey="6">6 Right</a></div>
+<div class="s" id="nf1">Food 2/4<br><pre>. . . . .
+. . . . .
+. o o o *
+. o . @ .
+. . . . .</pre><br><a href="#na7" accesskey="4">4 Left</a><a href="#na8" accesskey="6">6 Right</a><a href="#na9" accesskey="8">8 Down</a></div>
+<div class="s" id="nf2">Food 2/4<br><pre>. . . . .
+. . . . .
+. o o . *
+. o o @ .
+. . . . .</pre><br><a href="#nac" accesskey="2">2 Up</a><a href="#nad" accesskey="6">6 Right</a><a href="#nae" accesskey="8">8 Down</a></div>
+<div class="s" id="nf3">Food 2/4<br><pre>. . . . .
+. . . . .
+. o o . *
+. o o . .
+. . @ . .</pre><br><a href="#naf" accesskey="4">4 Left</a><a href="#nag" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nf4">Food 2/4<br><pre>@ . . . .
+o . . . .
+o . . . *
+o o . . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#ndq" accesskey="6">6 Right</a></div>
+<div class="s" id="nf5">Food 2/4<br><pre>. . . . .
+o @ . . .
+o . . . *
+o o . . .
+. . . . .</pre><br><a href="#ndr" accesskey="2">2 Up</a><a href="#nds" accesskey="6">6 Right</a><a href="#ndt" accesskey="8">8 Down</a></div>
+<div class="s" id="nf6">Food 2/4<br><pre>. . . . .
+. @ . . .
+o o . . *
+o o . . .
+. . . . .</pre><br><a href="#ndu" accesskey="2">2 Up</a><a href="#ndv" accesskey="4">4 Left</a><a href="#ndw" accesskey="6">6 Right</a></div>
+<div class="s" id="nf7">Food 2/4<br><pre>. . . . .
+. . . . .
+o o @ . *
+o o . . .
+. . . . .</pre><br><a href="#ndx" accesskey="2">2 Up</a><a href="#ndy" accesskey="6">6 Right</a><a href="#ndz" accesskey="8">8 Down</a></div>
+<div class="s" id="nf8">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+o o . . .
+o o @ . .</pre><br><a href="#nel" accesskey="2">2 Up</a><a href="#nem" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nf9">Food 2/4<br><pre>. . @ . .
+. . o . .
+. . o . *
+. o o . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#nft" accesskey="4">4 Left</a><a href="#nfu" accesskey="6">6 Right</a></div>
+<div class="s" id="nfa">Food 2/4<br><pre>. . . . .
+. @ o . .
+. . o . *
+. o o . .
+. . . . .</pre><br><a href="#nfv" accesskey="2">2 Up</a><a href="#nfw" accesskey="4">4 Left</a><a href="#nfx" accesskey="8">8 Down</a></div>
+<div class="s" id="nfb">Food 2/4<br><pre>. . . . .
+. . o @ .
+. . o . *
+. o o . .
+. . . . .</pre><br><a href="#nfy" accesskey="2">2 Up</a><a href="#nfz" accesskey="6">6 Right</a><a href="#ng0" accesskey="8">8 Down</a></div>
+<div class="s" id="nfc">Food 2/4<br><pre>. . . . .
+. @ . . .
+. o o . *
+. o o . .
+. . . . .</pre><br><a href="#ng1" accesskey="2">2 Up</a><a href="#ng2" accesskey="4">4 Left</a><a href="#ng3" accesskey="6">6 Right</a></div>
+<div class="s" id="nfd">Food 2/4<br><pre>. . . . .
+. . . . .
+@ o o . *
+. o o . .
+. . . . .</pre><br><a href="#ng4" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#ng5" accesskey="8">8 Down</a></div>
+<div class="s" id="nfe">Food 2/4<br><pre>. . . . .
+. . . @ .
+. . o o *
+. o o . .
+. . . . .</pre><br><a href="#ng8" accesskey="2">2 Up</a><a href="#ng9" accesskey="4">4 Left</a><a href="#nga" accesskey="6">6 Right</a></div>
+<div class="s" id="nff">Food 2/4<br><pre>. . . . .
+. . . . .
+. . o o *
+. o o @ .
+. . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#ngb" accesskey="6">6 Right</a><a href="#ngc" accesskey="8">8 Down</a></div>
+<div class="s" id="nfg">Food 2/4<br><pre>. . . . .
+. . . @ .
+. . . o *
+. o o o .
+. . . . .</pre><br><a href="#ngp" accesskey="2">2 Up</a><a href="#ngq" accesskey="4">4 Left</a><a href="#ngr" accesskey="6">6 Right</a></div>
+<div class="s" id="nfh">Food 2/4<br><pre>. . . . .
+. . . . .
+. . @ o *
+. o o o .
+. . . . .</pre><br><a href="#ngs" accesskey="2">2 Up</a><a href="#ngt" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nfi">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. o o o o
+. . . . @</pre><br><a href="#ngu" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nfj">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. o o o .
+. . @ o .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#ngv" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nfk">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. o o o .
+. . . o @</pre><br><a href="#ngw" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nfl">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. o o . .
+@ o o . .</pre><br><a href="#ngz" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nfm">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. o o @ .
+. . o o .</pre><br><a href="#nh0" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#nh1" accesskey="6">6 Right</a></div>
+<div class="s" id="nfn">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. o o . .
+. . o o @</pre><br><a href="#nh2" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nfo">Food 2/4<br><pre>. . . . .
+. . . . .
+@ . . . *
+o o . . .
+o o . . .</pre><br><a href="#njp" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#njq" accesskey="6">6 Right</a></div>
+<div class="s" id="nfp">Food 2/4<br><pre>. . . . .
+. . . . .
+. . @ . *
+. o o . .
+. o o . .</pre><br><a href="#njt" accesskey="2">2 Up</a><a href="#nju" accesskey="4">4 Left</a><a href="#njv" accesskey="6">6 Right</a></div>
+<div class="s" id="nfq">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. o o @ .
+. o o . .</pre><br><a href="#njy" accesskey="2">2 Up</a><a href="#njz" accesskey="6">6 Right</a><a href="#nk0" accesskey="8">8 Down</a></div>
+<div class="s" id="nfr">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. o . @ .
+. o o o .</pre><br><a href="#nk1" accesskey="2">2 Up</a><a href="#nk2" accesskey="4">4 Left</a><a href="#nk3" accesskey="6">6 Right</a></div>
+<div class="s" id="nfs">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. o . . .
+. o o o @</pre><br><a href="#nk4" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nft">Food 2/4<br><pre>. @ o . .
+. . o . .
+. . o . *
+. . o . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#nat" accesskey="4">4 Left</a><a href="#nau" accesskey="8">8 Down</a></div>
+<div class="s" id="nfu">Food 2/4<br><pre>. . o @ .
+. . o . .
+. . o . *
+. . o . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#nav" accesskey="6">6 Right</a><a href="#naw" accesskey="8">8 Down</a></div>
+<div class="s" id="nfv">Food 2/4<br><pre>. @ . . .
+. o o . .
+. . o . *
+. . o . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#nax" accesskey="4">4 Left</a><a href="#nay" accesskey="6">6 Right</a></div>
+<div class="s" id="nfw">Food 2/4<br><pre>. . . . .
+@ o o . .
+. . o . *
+. . o . .
+. . . . .</pre><br><a href="#naz" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#nb0" accesskey="8">8 Down</a></div>
+<div class="s" id="nfx">Food 2/4<br><pre>. . . . .
+. o o . .
+. @ o . *
+. . o . .
+. . . . .</pre><br><a href="#nb1" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a><a href="#nb2" accesskey="8">8 Down</a></div>
+<div class="s" id="nfy">Food 2/4<br><pre>. . . @ .
+. . o o .
+. . o . *
+. . o . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#nb3" accesskey="4">4 Left</a><a href="#nb4" accesskey="6">6 Right</a></div>
+<div class="s" id="nfz">Food 2/4<br><pre>. . . . .
+. . o o @
+. . o . *
+. . o . .
+. . . . .</pre><br><a href="#nb5" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="4.html#n13p" accesskey="8">8 Down</a></div>
+<div class="s" id="ng0">Food 2/4<br><pre>. . . . .
+. . o o .
+. . o @ *
+. . o . .
+. . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="4.html#n13q" accesskey="6">6 Right</a><a href="#nb6" accesskey="8">8 Down</a></div>
+<div class="s" id="ng1">Food 2/4<br><pre>. @ . . .
+. o . . .
+. o o . *
+. . o . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#nb7" accesskey="4">4 Left</a><a href="#nb8" accesskey="6">6 Right</a></div>
+<div class="s" id="ng2">Food 2/4<br><pre>. . . . .
+@ o . . .
+. o o . *
+. . o . .
+. . . . .</pre><br><a href="#nb9" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#nba" accesskey="8">8 Down</a></div>
+<div class="s" id="ng3">Food 2/4<br><pre>. . . . .
+. o @ . .
+. o o . *
+. . o . .
+. . . . .</pre><br><a href="#nbb" accesskey="2">2 Up</a><a href="#nbc" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="ng4">Food 2/4<br><pre>. . . . .
+@ . . . .
+o o o . *
+. . o . .
+. . . . .</pre><br><a href="#nbd" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#nbe" accesskey="6">6 Right</a></div>
+<div class="s" id="ng5">Food 2/4<br><pre>. . . . .
+. . . . .
+o o o . *
+@ . o . .
+. . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#nbf" accesskey="6">6 Right</a><a href="#nbg" accesskey="8">8 Down</a></div>
+<div class="s" id="ng6">Food 2/4<br><pre>. . . . .
+. . . . .
+. o o . *
+@ o o . .
+. . . . .</pre><br><a href="#nbh" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#nbi" accesskey="8">8 Down</a></div>
+<div class="s" id="ng7">Food 2/4<br><pre>. . . . .
+. . . . .
+. o o . *
+. o o . .
+. @ . . .</pre><br><a href="#nbl" accesskey="4">4 Left</a><a href="#nbm" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="ng8">Food 2/4<br><pre>. . . @ .
+. . . o .
+. . o o *
+. . o . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#nbn" accesskey="4">4 Left</a><a href="#nbo" accesskey="6">6 Right</a></div>
+<div class="s" id="ng9">Food 2/4<br><pre>. . . . .
+. . @ o .
+. . o o *
+. . o . .
+. . . . .</pre><br><a href="#nbp" accesskey="2">2 Up</a><a href="#nbq" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nga">Food 2/4<br><pre>. . . . .
+. . . o @
+. . o o *
+. . o . .
+. . . . .</pre><br><a href="#nbr" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="4.html#n14b" accesskey="8">8 Down</a></div>
+<div class="s" id="ngb">Food 2/4<br><pre>. . . . .
+. . . . .
+. . o o *
+. . o o @
+. . . . .</pre><br><a href="4.html#n14g" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="#nbv" accesskey="8">8 Down</a></div>
+<div class="s" id="ngc">Food 2/4<br><pre>. . . . .
+. . . . .
+. . o o *
+. . o o .
+. . . @ .</pre><br><a href="#nbw" accesskey="4">4 Left</a><a href="#nbx" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="ngd">Food 2/4<br><pre>. @ . . .
+. o . . .
+. o . . *
+. o o . .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#nen" accesskey="4">4 Left</a><a href="#neo" accesskey="6">6 Right</a></div>
+<div class="s" id="nge">Food 2/4<br><pre>. . . . .
+@ o . . .
+. o . . *
+. o o . .
+. . . . .</pre><br><a href="#nep" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#neq" accesskey="8">8 Down</a></div>
+<div class="s" id="ngf">Food 2/4<br><pre>. . . . .
+. o @ . .
+. o . . *
+. o o . .
+. . . . .</pre><br><a href="#ner" accesskey="2">2 Up</a><a href="#nes" accesskey="6">6 Right</a><a href="#net" accesskey="8">8 Down</a></div>
+<div class="s" id="ngg">Food 2/4<br><pre>. . . . .
+@ . . . .
+o o . . *
+. o o . .
+. . . . .</pre><br><a href="#neu" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#nev" accesskey="6">6 Right</a></div>
+<div class="s" id="ngh">Food 2/4<br><pre>. . . . .
+. . . . .
+o o . . *
+@ o o . .
+. . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a><a href="#new" accesskey="8">8 Down</a></div>
+<div class="s" id="ngi">Food 2/4<br><pre>. . . . .
+. . @ . .
+. o o . *
+. o o . .
+. . . . .</pre><br><a href="#nex" accesskey="2">2 Up</a><a href="#ney" accesskey="4">4 Left</a><a href="#nez" accesskey="6">6 Right</a></div>
+<div class="s" id="ngj">Food 2/4<br><pre>. . . . .
+. . . . .
+. o o @ *
+. o o . .
+. . . . .</pre><br><a href="#nf0" accesskey="2">2 Up</a><a href="4.html#n14y" accesskey="6">6 Right</a><a href="#nf1" accesskey="8">8 Down</a></div>
+<div class="s" id="ngk">Food 2/4<br><pre>. . . . .
+@ . . . .
+o . . . *
+o o o . .
+. . . . .</pre><br><a href="#nf4" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#nf5" accesskey="6">6 Right</a></div>
+<div class="s" id="ngl">Food 2/4<br><pre>. . . . .
+. . . . .
+o @ . . *
+o o o . .
+. . . . .</pre><br><a href="#nf6" accesskey="2">2 Up</a><a href="#nf7" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="ngm">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+o o o . .
+o @ . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#nf8" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="ngn">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+@ o o . .
+o o . . .</pre><br><a href="#nfo" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a></div>
+<div class="s" id="ngo">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. o o . .
+. o o @ .</pre><br><a href="#nfr" accesskey="2">2 Up</a><a href="#nfs" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="ngp">Food 2/4<br><pre>. . . @ .
+. . . o .
+. . . o *
+. . o o .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#nh3" accesskey="4">4 Left</a><a href="#nh4" accesskey="6">6 Right</a></div>
+<div class="s" id="ngq">Food 2/4<br><pre>. . . . .
+. . @ o .
+. . . o *
+. . o o .
+. . . . .</pre><br><a href="#nh5" accesskey="2">2 Up</a><a href="#nh6" accesskey="4">4 Left</a><a href="#nh7" accesskey="8">8 Down</a></div>
+<div class="s" id="ngr">Food 2/4<br><pre>. . . . .
+. . . o @
+. . . o *
+. . o o .
+. . . . .</pre><br><a href="#nh8" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="4.html#n15e" accesskey="8">8 Down</a></div>
+<div class="s" id="ngs">Food 2/4<br><pre>. . . . .
+. . @ . .
+. . o o *
+. . o o .
+. . . . .</pre><br><a href="#nh9" accesskey="2">2 Up</a><a href="#nha" accesskey="4">4 Left</a><a href="#nhb" accesskey="6">6 Right</a></div>
+<div class="s" id="ngt">Food 2/4<br><pre>. . . . .
+. . . . .
+. @ o o *
+. . o o .
+. . . . .</pre><br><a href="#nhc" accesskey="2">2 Up</a><a href="#nhd" accesskey="4">4 Left</a><a href="#nhe" accesskey="8">8 Down</a></div>
+<div class="s" id="ngu">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. . o o o
+. . . @ o</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#nhz" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="ngv">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. . o o .
+. @ o o .</pre><br><a href="#ni2" accesskey="2">2 Up</a><a href="#ni3" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="ngw">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. . o o @
+. . . o o</pre><br><a href="4.html#n15u" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a></div>
+<div class="s" id="ngx">Food 2/4<br><pre>. . . . .
+. . . . .
+. @ . . *
+. o o . .
+. o o . .</pre><br><a href="#nkn" accesskey="2">2 Up</a><a href="#nko" accesskey="4">4 Left</a><a href="#nkp" accesskey="6">6 Right</a></div>
+<div class="s" id="ngy">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+@ o o . .
+. o o . .</pre><br><a href="#nkq" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#nkr" accesskey="8">8 Down</a></div>
+<div class="s" id="ngz">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+@ . o . .
+o o o . .</pre><br><a href="#nku" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#nkv" accesskey="6">6 Right</a></div>
+<div class="s" id="nh0">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . @ *
+. . o o .
+. . o o .</pre><br><a href="#nkw" accesskey="2">2 Up</a><a href="#nkx" accesskey="4">4 Left</a><a href="4.html#n164" accesskey="6">6 Right</a></div>
+<div class="s" id="nh1">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. . o o @
+. . o o .</pre><br><a href="4.html#n165" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="#nl0" accesskey="8">8 Down</a></div>
+<div class="s" id="nh2">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. . o . @
+. . o o o</pre><br><a href="4.html#n167" accesskey="2">2 Up</a><a href="#nl1" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a></div>
+<div class="s" id="nh3">Food 2/4<br><pre>. . @ o .
+. . . o .
+. . . o *
+. . . o .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#ncc" accesskey="4">4 Left</a><a href="#ncd" accesskey="8">8 Down</a></div>
+<div class="s" id="nh4">Food 2/4<br><pre>. . . o @
+. . . o .
+. . . o *
+. . . o .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="#nce" accesskey="8">8 Down</a></div>
+<div class="s" id="nh5">Food 2/4<br><pre>. . @ . .
+. . o o .
+. . . o *
+. . . o .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#ncf" accesskey="4">4 Left</a><a href="#ncg" accesskey="6">6 Right</a></div>
+<div class="s" id="nh6">Food 2/4<br><pre>. . . . .
+. @ o o .
+. . . o *
+. . . o .
+. . . . .</pre><br><a href="#nch" accesskey="2">2 Up</a><a href="#nci" accesskey="4">4 Left</a><a href="#ncj" accesskey="8">8 Down</a></div>
+<div class="s" id="nh7">Food 2/4<br><pre>. . . . .
+. . o o .
+. . @ o *
+. . . o .
+. . . . .</pre><br><a href="#nck" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a><a href="#ncl" accesskey="8">8 Down</a></div>
+<div class="s" id="nh8">Food 2/4<br><pre>. . . . @
+. . . o o
+. . . o *
+. . . o .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#ncm" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a></div>
+<div class="s" id="nh9">Food 2/4<br><pre>. . @ . .
+. . o . .
+. . o o *
+. . . o .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#ncn" accesskey="4">4 Left</a><a href="#nco" accesskey="6">6 Right</a></div>
+<div class="s" id="nha">Food 2/4<br><pre>. . . . .
+. @ o . .
+. . o o *
+. . . o .
+. . . . .</pre><br><a href="#ncp" accesskey="2">2 Up</a><a href="#ncq" accesskey="4">4 Left</a><a href="#ncr" accesskey="8">8 Down</a></div>
+<div class="s" id="nhb">Food 2/4<br><pre>. . . . .
+. . o @ .
+. . o o *
+. . . o .
+. . . . .</pre><br><a href="#ncs" accesskey="2">2 Up</a><a href="#nct" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nhc">Food 2/4<br><pre>. . . . .
+. @ . . .
+. o o o *
+. . . o .
+. . . . .</pre><br><a href="#ncu" accesskey="2">2 Up</a><a href="#ncv" accesskey="4">4 Left</a><a href="#ncw" accesskey="6">6 Right</a></div>
+<div class="s" id="nhd">Food 2/4<br><pre>. . . . .
+. . . . .
+@ o o o *
+. . . o .
+. . . . .</pre><br><a href="#ncx" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#ncy" accesskey="8">8 Down</a></div>
+<div class="s" id="nhe">Food 2/4<br><pre>. . . . .
+. . . . .
+. o o o *
+. @ . o .
+. . . . .</pre><br><a href="#ncz" accesskey="4">4 Left</a><a href="#nd0" accesskey="6">6 Right</a><a href="#nd1" accesskey="8">8 Down</a></div>
+<div class="s" id="nhf">Food 2/4<br><pre>. . . . .
+. . . . .
+. . o o *
+. @ o o .
+. . . . .</pre><br><a href="#nd2" accesskey="2">2 Up</a><a href="#nd3" accesskey="4">4 Left</a><a href="#nd4" accesskey="8">8 Down</a></div>
+<div class="s" id="nhg">Food 2/4<br><pre>. . . . .
+. . . . .
+. . o o *
+. . o o .
+. . @ . .</pre><br><a href="#nd7" accesskey="4">4 Left</a><a href="#nd8" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nhh">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . o o
+. . . o o
+* . . . @</pre><br><a href="#nd9" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nhi">Food 2/4<br><pre>. . @ . .
+. . o . .
+. . o . *
+. . o o .
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#nft" accesskey="4">4 Left</a><a href="#nfu" accesskey="6">6 Right</a></div>
+<div class="s" id="nhj">Food 2/4<br><pre>. . . . .
+. @ o . .
+. . o . *
+. . o o .
+. . . . .</pre><br><a href="#nfv" accesskey="2">2 Up</a><a href="#nfw" accesskey="4">4 Left</a><a href="#nfx" accesskey="8">8 Down</a></div>
+<div class="s" id="nhk">Food 2/4<br><pre>. . . . .
+. . o @ .
+. . o . *
+. . o o .
+. . . . .</pre><br><a href="#nfy" accesskey="2">2 Up</a><a href="#nfz" accesskey="6">6 Right</a><a href="#ng0" accesskey="8">8 Down</a></div>
+<div class="s" id="nhl">Food 2/4<br><pre>. . . . .
+. @ . . .
+. o o . *
+. . o o .
+. . . . .</pre><br><a href="#ng1" accesskey="2">2 Up</a><a href="#ng2" accesskey="4">4 Left</a><a href="#ng3" accesskey="6">6 Right</a></div>
+<div class="s" id="nhm">Food 2/4<br><pre>. . . . .
+. . . . .
+@ o o . *
+. . o o .
+. . . . .</pre><br><a href="#ng4" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#ng5" accesskey="8">8 Down</a></div>
+<div class="s" id="nhn">Food 2/4<br><pre>. . . . .
+. . . . .
+. o o . *
+. @ o o .
+. . . . .</pre><br><a href="#ng6" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a><a href="#ng7" accesskey="8">8 Down</a></div>
+<div class="s" id="nho">Food 2/4<br><pre>. . . . .
+. . . @ .
+. . o o *
+. . o o .
+. . . . .</pre><br><a href="#ng8" accesskey="2">2 Up</a><a href="#ng9" accesskey="4">4 Left</a><a href="#nga" accesskey="6">6 Right</a></div>
+<div class="s" id="nhp">Food 2/4<br><pre>. . . . .
+. @ . . .
+. o . . *
+. o o o .
+. . . . .</pre><br><a href="#ngd" accesskey="2">2 Up</a><a href="#nge" accesskey="4">4 Left</a><a href="#ngf" accesskey="6">6 Right</a></div>
+<div class="s" id="nhq">Food 2/4<br><pre>. . . . .
+. . . . .
+@ o . . *
+. o o o .
+. . . . .</pre><br><a href="#ngg" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#ngh" accesskey="8">8 Down</a></div>
+<div class="s" id="nhr">Food 2/4<br><pre>. . . . .
+. . . . .
+. o @ . *
+. o o o .
+. . . . .</pre><br><a href="#ngi" accesskey="2">2 Up</a><a href="#ngj" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nhs">Food 2/4<br><pre>. . . . .
+. . . . .
+@ . . . *
+o o o o .
+. . . . .</pre><br><a href="#ngk" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#ngl" accesskey="6">6 Right</a></div>
+<div class="s" id="nht">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+o o o o .
+@ . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#ngm" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nhu">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. o o o .
+@ o . . .</pre><br><a href="#ngn" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nhv">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. o o o .
+. o @ . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#ngo" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nhw">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. @ o o .
+. o o . .</pre><br><a href="#ngx" accesskey="2">2 Up</a><a href="#ngy" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a></div>
+<div class="s" id="nhx">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. . o o .
+@ o o . .</pre><br><a href="#ngz" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nhy">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. . o o .
+. . o o @</pre><br><a href="#nh2" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nhz">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. . . o o
+. . @ o o</pre><br><a href="#nik" accesskey="2">2 Up</a><a href="#nil" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="ni0">Food 2/4<br><pre>. . . . .
+. . . . .
+. . @ . *
+. . o o .
+. . o o .</pre><br><a href="#nlf" accesskey="2">2 Up</a><a href="#nlg" accesskey="4">4 Left</a><a href="#nlh" accesskey="6">6 Right</a></div>
+<div class="s" id="ni1">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. @ o o .
+. . o o .</pre><br><a href="#nli" accesskey="2">2 Up</a><a href="#nlj" accesskey="4">4 Left</a><a href="#nlk" accesskey="8">8 Down</a></div>
+<div class="s" id="ni2">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. @ . o .
+. o o o .</pre><br><a href="#nln" accesskey="2">2 Up</a><a href="#nlo" accesskey="4">4 Left</a><a href="#nlp" accesskey="6">6 Right</a></div>
+<div class="s" id="ni3">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. . . o .
+@ o o o .</pre><br><a href="#nlq" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="ni4">Food 2/4<br><pre>. . . @ .
+. . . o .
+. . . o *
+. . . o o
+. . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#nh3" accesskey="4">4 Left</a><a href="#nh4" accesskey="6">6 Right</a></div>
+<div class="s" id="ni5">Food 2/4<br><pre>. . . . .
+. . @ o .
+. . . o *
+. . . o o
+. . . . .</pre><br><a href="#nh5" accesskey="2">2 Up</a><a href="#nh6" accesskey="4">4 Left</a><a href="#nh7" accesskey="8">8 Down</a></div>
+<div class="s" id="ni6">Food 2/4<br><pre>. . . . .
+. . . o @
+. . . o *
+. . . o o
+. . . . .</pre><br><a href="#nh8" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="4.html#n19q" accesskey="8">8 Down</a></div>
+<div class="s" id="ni7">Food 2/4<br><pre>. . . . .
+. . @ . .
+. . o o *
+. . . o o
+. . . . .</pre><br><a href="#nh9" accesskey="2">2 Up</a><a href="#nha" accesskey="4">4 Left</a><a href="#nhb" accesskey="6">6 Right</a></div>
+<div class="s" id="ni8">Food 2/4<br><pre>. . . . .
+. . . . .
+. @ o o *
+. . . o o
+. . . . .</pre><br><a href="#nhc" accesskey="2">2 Up</a><a href="#nhd" accesskey="4">4 Left</a><a href="#nhe" accesskey="8">8 Down</a></div>
+<div class="s" id="ni9">Food 2/4<br><pre>. . . . .
+. . . . .
+. . o o *
+. . @ o o
+. . . . .</pre><br><a href="#nhf" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a><a href="#nhg" accesskey="8">8 Down</a></div>
+<div class="s" id="nia">Food 2/4<br><pre>. . . . .
+. . @ . .
+. . o . *
+. . o o o
+. . . . .</pre><br><a href="#nhi" accesskey="2">2 Up</a><a href="#nhj" accesskey="4">4 Left</a><a href="#nhk" accesskey="6">6 Right</a></div>
+<div class="s" id="nib">Food 2/4<br><pre>. . . . .
+. . . . .
+. @ o . *
+. . o o o
+. . . . .</pre><br><a href="#nhl" accesskey="2">2 Up</a><a href="#nhm" accesskey="4">4 Left</a><a href="#nhn" accesskey="8">8 Down</a></div>
+<div class="s" id="nic">Food 2/4<br><pre>. . . . .
+. . . . .
+. . o @ *
+. . o o o
+. . . . .</pre><br><a href="#nho" accesskey="2">2 Up</a><a href="4.html#n1a8" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nid">Food 2/4<br><pre>. . . . .
+. . . . .
+. @ . . *
+. o o o o
+. . . . .</pre><br><a href="#nhp" accesskey="2">2 Up</a><a href="#nhq" accesskey="4">4 Left</a><a href="#nhr" accesskey="6">6 Right</a></div>
+<div class="s" id="nie">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+@ o o o o
+. . . . .</pre><br><a href="#nhs" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#nht" accesskey="8">8 Down</a></div>
+<div class="s" id="nif">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. o o o o
+. @ . . .</pre><br><a href="#nhu" accesskey="4">4 Left</a><a href="#nhv" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nig">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. . o o o
+. @ o . .</pre><br><a href="#nhw" accesskey="2">2 Up</a><a href="#nhx" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nih">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. . o o o
+. . o @ .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#nhy" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nii">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . @ *
+. . . o o
+. . . o o</pre><br><a href="#nly" accesskey="2">2 Up</a><a href="#nlz" accesskey="4">4 Left</a><a href="4.html#n1ap" accesskey="6">6 Right</a></div>
+<div class="s" id="nij">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. . @ o o
+. . . o o</pre><br><a href="#nm0" accesskey="2">2 Up</a><a href="#nm1" accesskey="4">4 Left</a><a href="#nm2" accesskey="8">8 Down</a></div>
+<div class="s" id="nik">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. . @ . o
+. . o o o</pre><br><a href="#nm3" accesskey="2">2 Up</a><a href="#nm4" accesskey="4">4 Left</a><a href="#nm5" accesskey="6">6 Right</a></div>
+<div class="s" id="nil">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. . . . o
+. @ o o o</pre><br><a href="#nm6" accesskey="2">2 Up</a><a href="#nm7" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nim">Food 2/4<br><pre>@ . . . .
+o . . . .
+o . . . *
+o . . . .
+o . . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#ndq" accesskey="6">6 Right</a></div>
+<div class="s" id="nin">Food 2/4<br><pre>. . . . .
+o @ . . .
+o . . . *
+o . . . .
+o . . . .</pre><br><a href="#ndr" accesskey="2">2 Up</a><a href="#nds" accesskey="6">6 Right</a><a href="#ndt" accesskey="8">8 Down</a></div>
+<div class="s" id="nio">Food 2/4<br><pre>. . . . .
+. @ . . .
+o o . . *
+o . . . .
+o . . . .</pre><br><a href="#ndu" accesskey="2">2 Up</a><a href="#ndv" accesskey="4">4 Left</a><a href="#ndw" accesskey="6">6 Right</a></div>
+<div class="s" id="nip">Food 2/4<br><pre>. . . . .
+. . . . .
+o o @ . *
+o . . . .
+o . . . .</pre><br><a href="#ndx" accesskey="2">2 Up</a><a href="#ndy" accesskey="6">6 Right</a><a href="#ndz" accesskey="8">8 Down</a></div>
+<div class="s" id="niq">Food 2/4<br><pre>. . . . .
+. . . . .
+o o . . *
+o @ . . .
+o . . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#ne0" accesskey="6">6 Right</a><a href="#ne1" accesskey="8">8 Down</a></div>
+<div class="s" id="nir">Food 2/4<br><pre>. . . . .
+. @ . . .
+. o . . *
+o o . . .
+o . . . .</pre><br><a href="#ne2" accesskey="2">2 Up</a><a href="#ne3" accesskey="4">4 Left</a><a href="#ne4" accesskey="6">6 Right</a></div>
+<div class="s" id="nis">Food 2/4<br><pre>. . . . .
+. . . . .
+@ o . . *
+o o . . .
+o . . . .</pre><br><a href="#ne5" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nit">Food 2/4<br><pre>. . . . .
+. . . . .
+. o @ . *
+o o . . .
+o . . . .</pre><br><a href="#ne6" accesskey="2">2 Up</a><a href="#ne7" accesskey="6">6 Right</a><a href="#ne8" accesskey="8">8 Down</a></div>
+<div class="s" id="niu">Food 2/4<br><pre>. . . . .
+. . . . .
+. . @ . *
+o o o . .
+o . . . .</pre><br><a href="#ne9" accesskey="2">2 Up</a><a href="#nea" accesskey="4">4 Left</a><a href="#neb" accesskey="6">6 Right</a></div>
+<div class="s" id="niv">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+o o o @ .
+o . . . .</pre><br><a href="#nec" accesskey="2">2 Up</a><a href="#ned" accesskey="6">6 Right</a><a href="#nee" accesskey="8">8 Down</a></div>
+<div class="s" id="niw">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+o o o . .
+o . @ . .</pre><br><a href="#nef" accesskey="4">4 Left</a><a href="#neg" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nix">Food 2/4<br><pre>. . . . .
+. @ . . .
+. o . . *
+. o . . .
+o o . . .</pre><br><a href="#nj8" accesskey="2">2 Up</a><a href="#nj9" accesskey="4">4 Left</a><a href="#nja" accesskey="6">6 Right</a></div>
+<div class="s" id="niy">Food 2/4<br><pre>. . . . .
+. . . . .
+@ o . . *
+. o . . .
+o o . . .</pre><br><a href="#njb" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#njc" accesskey="8">8 Down</a></div>
+<div class="s" id="niz">Food 2/4<br><pre>. . . . .
+. . . . .
+. o @ . *
+. o . . .
+o o . . .</pre><br><a href="#njd" accesskey="2">2 Up</a><a href="#nje" accesskey="6">6 Right</a><a href="#njf" accesskey="8">8 Down</a></div>
+<div class="s" id="nj0">Food 2/4<br><pre>. . . . .
+. . . . .
+. . @ . *
+. o o . .
+o o . . .</pre><br><a href="#nji" accesskey="2">2 Up</a><a href="#njj" accesskey="4">4 Left</a><a href="#njk" accesskey="6">6 Right</a></div>
+<div class="s" id="nj1">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. o o @ .
+o o . . .</pre><br><a href="#njl" accesskey="2">2 Up</a><a href="#njm" accesskey="6">6 Right</a><a href="#njn" accesskey="8">8 Down</a></div>
+<div class="s" id="nj2">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. o o . .
+o o @ . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#njo" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nj3">Food 2/4<br><pre>. . . . .
+. . . . .
+. . @ . *
+. . o . .
+o o o . .</pre><br><a href="#njt" accesskey="2">2 Up</a><a href="#nju" accesskey="4">4 Left</a><a href="#njv" accesskey="6">6 Right</a></div>
+<div class="s" id="nj4">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. @ o . .
+o o o . .</pre><br><a href="#njw" accesskey="2">2 Up</a><a href="#njx" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nj5">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. . o @ .
+o o o . .</pre><br><a href="#njy" accesskey="2">2 Up</a><a href="#njz" accesskey="6">6 Right</a><a href="#nk0" accesskey="8">8 Down</a></div>
+<div class="s" id="nj6">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. . . @ .
+o o o o .</pre><br><a href="#nk1" accesskey="2">2 Up</a><a href="#nk2" accesskey="4">4 Left</a><a href="#nk3" accesskey="6">6 Right</a></div>
+<div class="s" id="nj7">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. . . . .
+o o o o @</pre><br><a href="#nk4" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nj8">Food 2/4<br><pre>. @ . . .
+. o . . .
+. o . . *
+. o . . .
+. o . . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#nen" accesskey="4">4 Left</a><a href="#neo" accesskey="6">6 Right</a></div>
+<div class="s" id="nj9">Food 2/4<br><pre>. . . . .
+@ o . . .
+. o . . *
+. o . . .
+. o . . .</pre><br><a href="#nep" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#neq" accesskey="8">8 Down</a></div>
+<div class="s" id="nja">Food 2/4<br><pre>. . . . .
+. o @ . .
+. o . . *
+. o . . .
+. o . . .</pre><br><a href="#ner" accesskey="2">2 Up</a><a href="#nes" accesskey="6">6 Right</a><a href="#net" accesskey="8">8 Down</a></div>
+<div class="s" id="njb">Food 2/4<br><pre>. . . . .
+@ . . . .
+o o . . *
+. o . . .
+. o . . .</pre><br><a href="#neu" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#nev" accesskey="6">6 Right</a></div>
+<div class="s" id="njc">Food 2/4<br><pre>. . . . .
+. . . . .
+o o . . *
+@ o . . .
+. o . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a><a href="#new" accesskey="8">8 Down</a></div>
+<div class="s" id="njd">Food 2/4<br><pre>. . . . .
+. . @ . .
+. o o . *
+. o . . .
+. o . . .</pre><br><a href="#nex" accesskey="2">2 Up</a><a href="#ney" accesskey="4">4 Left</a><a href="#nez" accesskey="6">6 Right</a></div>
+<div class="s" id="nje">Food 2/4<br><pre>. . . . .
+. . . . .
+. o o @ *
+. o . . .
+. o . . .</pre><br><a href="#nf0" accesskey="2">2 Up</a><a href="4.html#n1cu" accesskey="6">6 Right</a><a href="#nf1" accesskey="8">8 Down</a></div>
+<div class="s" id="njf">Food 2/4<br><pre>. . . . .
+. . . . .
+. o o . *
+. o @ . .
+. o . . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#nf2" accesskey="6">6 Right</a><a href="#nf3" accesskey="8">8 Down</a></div>
+<div class="s" id="njg">Food 2/4<br><pre>. . . . .
+@ . . . .
+o . . . *
+o o . . .
+. o . . .</pre><br><a href="#nf4" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#nf5" accesskey="6">6 Right</a></div>
+<div class="s" id="njh">Food 2/4<br><pre>. . . . .
+. . . . .
+o @ . . *
+o o . . .
+. o . . .</pre><br><a href="#nf6" accesskey="2">2 Up</a><a href="#nf7" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nji">Food 2/4<br><pre>. . . . .
+. . @ . .
+. . o . *
+. o o . .
+. o . . .</pre><br><a href="#nf9" accesskey="2">2 Up</a><a href="#nfa" accesskey="4">4 Left</a><a href="#nfb" accesskey="6">6 Right</a></div>
+<div class="s" id="njj">Food 2/4<br><pre>. . . . .
+. . . . .
+. @ o . *
+. o o . .
+. o . . .</pre><br><a href="#nfc" accesskey="2">2 Up</a><a href="#nfd" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="njk">Food 2/4<br><pre>. . . . .
+. . . . .
+. . o @ *
+. o o . .
+. o . . .</pre><br><a href="#nfe" accesskey="2">2 Up</a><a href="4.html#n1d8" accesskey="6">6 Right</a><a href="#nff" accesskey="8">8 Down</a></div>
+<div class="s" id="njl">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . @ *
+. o o o .
+. o . . .</pre><br><a href="#nfg" accesskey="2">2 Up</a><a href="#nfh" accesskey="4">4 Left</a><a href="4.html#n1dc" accesskey="6">6 Right</a></div>
+<div class="s" id="njm">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. o o o @
+. o . . .</pre><br><a href="4.html#n1dd" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="#nfi" accesskey="8">8 Down</a></div>
+<div class="s" id="njn">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. o o o .
+. o . @ .</pre><br><a href="#nfj" accesskey="4">4 Left</a><a href="#nfk" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="njo">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. o o . .
+. o o @ .</pre><br><a href="#nfm" accesskey="2">2 Up</a><a href="#nfn" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="njp">Food 2/4<br><pre>. . . . .
+@ . . . .
+o . . . *
+o . . . .
+o o . . .</pre><br><a href="#nim" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#nin" accesskey="6">6 Right</a></div>
+<div class="s" id="njq">Food 2/4<br><pre>. . . . .
+. . . . .
+o @ . . *
+o . . . .
+o o . . .</pre><br><a href="#nio" accesskey="2">2 Up</a><a href="#nip" accesskey="6">6 Right</a><a href="#niq" accesskey="8">8 Down</a></div>
+<div class="s" id="njr">Food 2/4<br><pre>. . . . .
+. . . . .
+. @ . . *
+o o . . .
+o o . . .</pre><br><a href="#nir" accesskey="2">2 Up</a><a href="#nis" accesskey="4">4 Left</a><a href="#nit" accesskey="6">6 Right</a></div>
+<div class="s" id="njs">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+o o @ . .
+o o . . .</pre><br><a href="#niu" accesskey="2">2 Up</a><a href="#niv" accesskey="6">6 Right</a><a href="#niw" accesskey="8">8 Down</a></div>
+<div class="s" id="njt">Food 2/4<br><pre>. . . . .
+. . @ . .
+. . o . *
+. . o . .
+. o o . .</pre><br><a href="#nk5" accesskey="2">2 Up</a><a href="#nk6" accesskey="4">4 Left</a><a href="#nk7" accesskey="6">6 Right</a></div>
+<div class="s" id="nju">Food 2/4<br><pre>. . . . .
+. . . . .
+. @ o . *
+. . o . .
+. o o . .</pre><br><a href="#nk8" accesskey="2">2 Up</a><a href="#nk9" accesskey="4">4 Left</a><a href="#nka" accesskey="8">8 Down</a></div>
+<div class="s" id="njv">Food 2/4<br><pre>. . . . .
+. . . . .
+. . o @ *
+. . o . .
+. o o . .</pre><br><a href="#nkb" accesskey="2">2 Up</a><a href="4.html#n1e1" accesskey="6">6 Right</a><a href="#nkc" accesskey="8">8 Down</a></div>
+<div class="s" id="njw">Food 2/4<br><pre>. . . . .
+. . . . .
+. @ . . *
+. o o . .
+. o o . .</pre><br><a href="#nkd" accesskey="2">2 Up</a><a href="#nke" accesskey="4">4 Left</a><a href="#nkf" accesskey="6">6 Right</a></div>
+<div class="s" id="njx">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+@ o o . .
+. o o . .</pre><br><a href="#nkg" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#nkh" accesskey="8">8 Down</a></div>
+<div class="s" id="njy">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . @ *
+. . o o .
+. o o . .</pre><br><a href="#nkj" accesskey="2">2 Up</a><a href="#nkk" accesskey="4">4 Left</a><a href="4.html#n1ea" accesskey="6">6 Right</a></div>
+<div class="s" id="njz">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. . o o @
+. o o . .</pre><br><a href="4.html#n1eb" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="#nkl" accesskey="8">8 Down</a></div>
+<div class="s" id="nk0">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. . o o .
+. o o @ .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#nkm" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nk1">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . @ *
+. . . o .
+. o o o .</pre><br><a href="#nkw" accesskey="2">2 Up</a><a href="#nkx" accesskey="4">4 Left</a><a href="4.html#n1eg" accesskey="6">6 Right</a></div>
+<div class="s" id="nk2">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. . @ o .
+. o o o .</pre><br><a href="#nky" accesskey="2">2 Up</a><a href="#nkz" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nk3">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. . . o @
+. o o o .</pre><br><a href="4.html#n1ej" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="#nl0" accesskey="8">8 Down</a></div>
+<div class="s" id="nk4">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. . . . @
+. o o o o</pre><br><a href="4.html#n1el" accesskey="2">2 Up</a><a href="#nl1" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a></div>
+<div class="s" id="nk5">Food 2/4<br><pre>. . @ . .
+. . o . .
+. . o . *
+. . o . .
+. . o . .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#nft" accesskey="4">4 Left</a><a href="#nfu" accesskey="6">6 Right</a></div>
+<div class="s" id="nk6">Food 2/4<br><pre>. . . . .
+. @ o . .
+. . o . *
+. . o . .
+. . o . .</pre><br><a href="#nfv" accesskey="2">2 Up</a><a href="#nfw" accesskey="4">4 Left</a><a href="#nfx" accesskey="8">8 Down</a></div>
+<div class="s" id="nk7">Food 2/4<br><pre>. . . . .
+. . o @ .
+. . o . *
+. . o . .
+. . o . .</pre><br><a href="#nfy" accesskey="2">2 Up</a><a href="#nfz" accesskey="6">6 Right</a><a href="#ng0" accesskey="8">8 Down</a></div>
+<div class="s" id="nk8">Food 2/4<br><pre>. . . . .
+. @ . . .
+. o o . *
+. . o . .
+. . o . .</pre><br><a href="#ng1" accesskey="2">2 Up</a><a href="#ng2" accesskey="4">4 Left</a><a href="#ng3" accesskey="6">6 Right</a></div>
+<div class="s" id="nk9">Food 2/4<br><pre>. . . . .
+. . . . .
+@ o o . *
+. . o . .
+. . o . .</pre><br><a href="#ng4" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#ng5" accesskey="8">8 Down</a></div>
+<div class="s" id="nka">Food 2/4<br><pre>. . . . .
+. . . . .
+. o o . *
+. @ o . .
+. . o . .</pre><br><a href="#ng6" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a><a href="#ng7" accesskey="8">8 Down</a></div>
+<div class="s" id="nkb">Food 2/4<br><pre>. . . . .
+. . . @ .
+. . o o *
+. . o . .
+. . o . .</pre><br><a href="#ng8" accesskey="2">2 Up</a><a href="#ng9" accesskey="4">4 Left</a><a href="#nga" accesskey="6">6 Right</a></div>
+<div class="s" id="nkc">Food 2/4<br><pre>. . . . .
+. . . . .
+. . o o *
+. . o @ .
+. . o . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#ngb" accesskey="6">6 Right</a><a href="#ngc" accesskey="8">8 Down</a></div>
+<div class="s" id="nkd">Food 2/4<br><pre>. . . . .
+. @ . . .
+. o . . *
+. o o . .
+. . o . .</pre><br><a href="#ngd" accesskey="2">2 Up</a><a href="#nge" accesskey="4">4 Left</a><a href="#ngf" accesskey="6">6 Right</a></div>
+<div class="s" id="nke">Food 2/4<br><pre>. . . . .
+. . . . .
+@ o . . *
+. o o . .
+. . o . .</pre><br><a href="#ngg" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#ngh" accesskey="8">8 Down</a></div>
+<div class="s" id="nkf">Food 2/4<br><pre>. . . . .
+. . . . .
+. o @ . *
+. o o . .
+. . o . .</pre><br><a href="#ngi" accesskey="2">2 Up</a><a href="#ngj" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nkg">Food 2/4<br><pre>. . . . .
+. . . . .
+@ . . . *
+o o o . .
+. . o . .</pre><br><a href="#ngk" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#ngl" accesskey="6">6 Right</a></div>
+<div class="s" id="nkh">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+o o o . .
+@ . o . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#ngm" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nki">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. o o . .
+@ o o . .</pre><br><a href="#ngn" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nkj">Food 2/4<br><pre>. . . . .
+. . . @ .
+. . . o *
+. . o o .
+. . o . .</pre><br><a href="#ngp" accesskey="2">2 Up</a><a href="#ngq" accesskey="4">4 Left</a><a href="#ngr" accesskey="6">6 Right</a></div>
+<div class="s" id="nkk">Food 2/4<br><pre>. . . . .
+. . . . .
+. . @ o *
+. . o o .
+. . o . .</pre><br><a href="#ngs" accesskey="2">2 Up</a><a href="#ngt" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nkl">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. . o o o
+. . o . @</pre><br><a href="#ngu" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nkm">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. . o o .
+. . o o @</pre><br><a href="#ngw" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nkn">Food 2/4<br><pre>. . . . .
+. @ . . .
+. o . . *
+. o . . .
+. o o . .</pre><br><a href="#nj8" accesskey="2">2 Up</a><a href="#nj9" accesskey="4">4 Left</a><a href="#nja" accesskey="6">6 Right</a></div>
+<div class="s" id="nko">Food 2/4<br><pre>. . . . .
+. . . . .
+@ o . . *
+. o . . .
+. o o . .</pre><br><a href="#njb" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#njc" accesskey="8">8 Down</a></div>
+<div class="s" id="nkp">Food 2/4<br><pre>. . . . .
+. . . . .
+. o @ . *
+. o . . .
+. o o . .</pre><br><a href="#njd" accesskey="2">2 Up</a><a href="#nje" accesskey="6">6 Right</a><a href="#njf" accesskey="8">8 Down</a></div>
+<div class="s" id="nkq">Food 2/4<br><pre>. . . . .
+. . . . .
+@ . . . *
+o o . . .
+. o o . .</pre><br><a href="#njg" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#njh" accesskey="6">6 Right</a></div>
+<div class="s" id="nkr">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+o o . . .
+@ o o . .</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nks">Food 2/4<br><pre>. . . . .
+. . . . .
+. . @ . *
+. o o . .
+. o o . .</pre><br><a href="#nji" accesskey="2">2 Up</a><a href="#njj" accesskey="4">4 Left</a><a href="#njk" accesskey="6">6 Right</a></div>
+<div class="s" id="nkt">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. o o @ .
+. o o . .</pre><br><a href="#njl" accesskey="2">2 Up</a><a href="#njm" accesskey="6">6 Right</a><a href="#njn" accesskey="8">8 Down</a></div>
+<div class="s" id="nku">Food 2/4<br><pre>. . . . .
+. . . . .
+@ . . . *
+o . . . .
+o o o . .</pre><br><a href="#njp" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#njq" accesskey="6">6 Right</a></div>
+<div class="s" id="nkv">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+o @ . . .
+o o o . .</pre><br><a href="#njr" accesskey="2">2 Up</a><a href="#njs" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nkw">Food 2/4<br><pre>. . . . .
+. . . @ .
+. . . o *
+. . . o .
+. . o o .</pre><br><a href="#nl2" accesskey="2">2 Up</a><a href="#nl3" accesskey="4">4 Left</a><a href="#nl4" accesskey="6">6 Right</a></div>
+<div class="s" id="nkx">Food 2/4<br><pre>. . . . .
+. . . . .
+. . @ o *
+. . . o .
+. . o o .</pre><br><a href="#nl5" accesskey="2">2 Up</a><a href="#nl6" accesskey="4">4 Left</a><a href="#nl7" accesskey="8">8 Down</a></div>
+<div class="s" id="nky">Food 2/4<br><pre>. . . . .
+. . . . .
+. . @ . *
+. . o o .
+. . o o .</pre><br><a href="#nl8" accesskey="2">2 Up</a><a href="#nl9" accesskey="4">4 Left</a><a href="#nla" accesskey="6">6 Right</a></div>
+<div class="s" id="nkz">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. @ o o .
+. . o o .</pre><br><a href="#nlb" accesskey="2">2 Up</a><a href="#nlc" accesskey="4">4 Left</a><a href="#nld" accesskey="8">8 Down</a></div>
+<div class="s" id="nl0">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. . . o o
+. . o o @</pre><br><a href="#go" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nl1">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. . . @ o
+. . o o o</pre><br><a href="#nlr" accesskey="2">2 Up</a><a href="#nls" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nl2">Food 2/4<br><pre>. . . @ .
+. . . o .
+. . . o *
+. . . o .
+. . . o .</pre><br><a href="#go" accesskey="2">2 Up</a><a href="#nh3" accesskey="4">4 Left</a><a href="#nh4" accesskey="6">6 Right</a></div>
+<div class="s" id="nl3">Food 2/4<br><pre>. . . . .
+. . @ o .
+. . . o *
+. . . o .
+. . . o .</pre><br><a href="#nh5" accesskey="2">2 Up</a><a href="#nh6" accesskey="4">4 Left</a><a href="#nh7" accesskey="8">8 Down</a></div>
+<div class="s" id="nl4">Food 2/4<br><pre>. . . . .
+. . . o @
+. . . o *
+. . . o .
+. . . o .</pre><br><a href="#nh8" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="4.html#n1h2" accesskey="8">8 Down</a></div>
+<div class="s" id="nl5">Food 2/4<br><pre>. . . . .
+. . @ . .
+. . o o *
+. . . o .
+. . . o .</pre><br><a href="#nh9" accesskey="2">2 Up</a><a href="#nha" accesskey="4">4 Left</a><a href="#nhb" accesskey="6">6 Right</a></div>
+<div class="s" id="nl6">Food 2/4<br><pre>. . . . .
+. . . . .
+. @ o o *
+. . . o .
+. . . o .</pre><br><a href="#nhc" accesskey="2">2 Up</a><a href="#nhd" accesskey="4">4 Left</a><a href="#nhe" accesskey="8">8 Down</a></div>
+<div class="s" id="nl7">Food 2/4<br><pre>. . . . .
+. . . . .
+. . o o *
+. . @ o .
+. . . o .</pre><br><a href="#nhf" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a><a href="#nhg" accesskey="8">8 Down</a></div>
+<div class="s" id="nl8">Food 2/4<br><pre>. . . . .
+. . @ . .
+. . o . *
+. . o o .
+. . . o .</pre><br><a href="#nhi" accesskey="2">2 Up</a><a href="#nhj" accesskey="4">4 Left</a><a href="#nhk" accesskey="6">6 Right</a></div>
+<div class="s" id="nl9">Food 2/4<br><pre>. . . . .
+. . . . .
+. @ o . *
+. . o o .
+. . . o .</pre><br><a href="#nhl" accesskey="2">2 Up</a><a href="#nhm" accesskey="4">4 Left</a><a href="#nhn" accesskey="8">8 Down</a></div>
+<div class="s" id="nla">Food 2/4<br><pre>. . . . .
+. . . . .
+. . o @ *
+. . o o .
+. . . o .</pre><br><a href="#nho" accesskey="2">2 Up</a><a href="4.html#n1hl" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nlb">Food 2/4<br><pre>. . . . .
+. . . . .
+. @ . . *
+. o o o .
+. . . o .</pre><br><a href="#nhp" accesskey="2">2 Up</a><a href="#nhq" accesskey="4">4 Left</a><a href="#nhr" accesskey="6">6 Right</a></div>
+<div class="s" id="nlc">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+@ o o o .
+. . . o .</pre><br><a href="#nhs" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#nht" accesskey="8">8 Down</a></div>
+<div class="s" id="nld">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. o o o .
+. @ . o .</pre><br><a href="#nhu" accesskey="4">4 Left</a><a href="#nhv" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nle">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. . o o .
+. @ o o .</pre><br><a href="#nhw" accesskey="2">2 Up</a><a href="#nhx" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nlf">Food 2/4<br><pre>. . . . .
+. . @ . .
+. . o . *
+. . o . .
+. . o o .</pre><br><a href="#nk5" accesskey="2">2 Up</a><a href="#nk6" accesskey="4">4 Left</a><a href="#nk7" accesskey="6">6 Right</a></div>
+<div class="s" id="nlg">Food 2/4<br><pre>. . . . .
+. . . . .
+. @ o . *
+. . o . .
+. . o o .</pre><br><a href="#nk8" accesskey="2">2 Up</a><a href="#nk9" accesskey="4">4 Left</a><a href="#nka" accesskey="8">8 Down</a></div>
+<div class="s" id="nlh">Food 2/4<br><pre>. . . . .
+. . . . .
+. . o @ *
+. . o . .
+. . o o .</pre><br><a href="#nkb" accesskey="2">2 Up</a><a href="4.html#n1i6" accesskey="6">6 Right</a><a href="#nkc" accesskey="8">8 Down</a></div>
+<div class="s" id="nli">Food 2/4<br><pre>. . . . .
+. . . . .
+. @ . . *
+. o o . .
+. . o o .</pre><br><a href="#nkd" accesskey="2">2 Up</a><a href="#nke" accesskey="4">4 Left</a><a href="#nkf" accesskey="6">6 Right</a></div>
+<div class="s" id="nlj">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+@ o o . .
+. . o o .</pre><br><a href="#nkg" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#nkh" accesskey="8">8 Down</a></div>
+<div class="s" id="nlk">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. o o . .
+. @ o o .</pre><br><a href="#nki" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nll">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . @ *
+. . o o .
+. . o o .</pre><br><a href="#nkj" accesskey="2">2 Up</a><a href="#nkk" accesskey="4">4 Left</a><a href="4.html#n1ig" accesskey="6">6 Right</a></div>
+<div class="s" id="nlm">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. . o o @
+. . o o .</pre><br><a href="4.html#n1ih" accesskey="2">2 Up</a><a href="#go" accesskey="6">6 Right</a><a href="#nkl" accesskey="8">8 Down</a></div>
+<div class="s" id="nln">Food 2/4<br><pre>. . . . .
+. . . . .
+. @ . . *
+. o . . .
+. o o o .</pre><br><a href="#nkn" accesskey="2">2 Up</a><a href="#nko" accesskey="4">4 Left</a><a href="#nkp" accesskey="6">6 Right</a></div>
+<div class="s" id="nlo">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+@ o . . .
+. o o o .</pre><br><a href="#nkq" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#nkr" accesskey="8">8 Down</a></div>
+<div class="s" id="nlp">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. o @ . .
+. o o o .</pre><br><a href="#nks" accesskey="2">2 Up</a><a href="#nkt" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nlq">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+@ . . . .
+o o o o .</pre><br><a href="#nku" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#nkv" accesskey="6">6 Right</a></div>
+<div class="s" id="nlr">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . @ *
+. . . o o
+. . . o o</pre><br><a href="#nlt" accesskey="2">2 Up</a><a href="#nlu" accesskey="4">4 Left</a><a href="4.html#n1iz" accesskey="6">6 Right</a></div>
+<div class="s" id="nls">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. . @ o o
+. . . o o</pre><br><a href="#nlv" accesskey="2">2 Up</a><a href="#nlw" accesskey="4">4 Left</a><a href="#nlx" accesskey="8">8 Down</a></div>
+<div class="s" id="nlt">Food 2/4<br><pre>. . . . .
+. . . @ .
+. . . o *
+. . . o o
+. . . . o</pre><br><a href="#ni4" accesskey="2">2 Up</a><a href="#ni5" accesskey="4">4 Left</a><a href="#ni6" accesskey="6">6 Right</a></div>
+<div class="s" id="nlu">Food 2/4<br><pre>. . . . .
+. . . . .
+. . @ o *
+. . . o o
+. . . . o</pre><br><a href="#ni7" accesskey="2">2 Up</a><a href="#ni8" accesskey="4">4 Left</a><a href="#ni9" accesskey="8">8 Down</a></div>
+<div class="s" id="nlv">Food 2/4<br><pre>. . . . .
+. . . . .
+. . @ . *
+. . o o o
+. . . . o</pre><br><a href="#nia" accesskey="2">2 Up</a><a href="#nib" accesskey="4">4 Left</a><a href="#nic" accesskey="6">6 Right</a></div>
+<div class="s" id="nlw">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. @ o o o
+. . . . o</pre><br><a href="#nid" accesskey="2">2 Up</a><a href="#nie" accesskey="4">4 Left</a><a href="#nif" accesskey="8">8 Down</a></div>
+<div class="s" id="nlx">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. . o o o
+. . @ . o</pre><br><a href="#nig" accesskey="4">4 Left</a><a href="#nih" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nly">Food 2/4<br><pre>. . . . .
+. . . @ .
+. . . o *
+. . . o .
+. . . o o</pre><br><a href="#nl2" accesskey="2">2 Up</a><a href="#nl3" accesskey="4">4 Left</a><a href="#nl4" accesskey="6">6 Right</a></div>
+<div class="s" id="nlz">Food 2/4<br><pre>. . . . .
+. . . . .
+. . @ o *
+. . . o .
+. . . o o</pre><br><a href="#nl5" accesskey="2">2 Up</a><a href="#nl6" accesskey="4">4 Left</a><a href="#nl7" accesskey="8">8 Down</a></div>
+<div class="s" id="nm0">Food 2/4<br><pre>. . . . .
+. . . . .
+. . @ . *
+. . o o .
+. . . o o</pre><br><a href="#nl8" accesskey="2">2 Up</a><a href="#nl9" accesskey="4">4 Left</a><a href="#nla" accesskey="6">6 Right</a></div>
+<div class="s" id="nm1">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. @ o o .
+. . . o o</pre><br><a href="#nlb" accesskey="2">2 Up</a><a href="#nlc" accesskey="4">4 Left</a><a href="#nld" accesskey="8">8 Down</a></div>
+<div class="s" id="nm2">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. . o o .
+. . @ o o</pre><br><a href="#nle" accesskey="4">4 Left</a><a href="#go" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nm3">Food 2/4<br><pre>. . . . .
+. . . . .
+. . @ . *
+. . o . .
+. . o o o</pre><br><a href="#nlf" accesskey="2">2 Up</a><a href="#nlg" accesskey="4">4 Left</a><a href="#nlh" accesskey="6">6 Right</a></div>
+<div class="s" id="nm4">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. @ o . .
+. . o o o</pre><br><a href="#nli" accesskey="2">2 Up</a><a href="#nlj" accesskey="4">4 Left</a><a href="#nlk" accesskey="8">8 Down</a></div>
+<div class="s" id="nm5">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. . o @ .
+. . o o o</pre><br><a href="#nll" accesskey="2">2 Up</a><a href="#nlm" accesskey="6">6 Right</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="nm6">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. @ . . .
+. o o o o</pre><br><a href="#nln" accesskey="2">2 Up</a><a href="#nlo" accesskey="4">4 Left</a><a href="#nlp" accesskey="6">6 Right</a></div>
+<div class="s" id="nm7">Food 2/4<br><pre>. . . . .
+. . . . .
+. . . . *
+. . . . .
+@ o o o o</pre><br><a href="#nlq" accesskey="2">2 Up</a><a href="#go" accesskey="4">4 Left</a><a href="#go" accesskey="8">8 Down</a></div>
+<div class="s" id="go"><span class="l">GAME OVER</span><p>You ate 2 food.</p><a class="b" href="1.html#n0" accesskey="5">5. Play again</a><a class="b" href="../index.html" accesskey="0">0. Menu</a></div>
+</body>
+</html>
